@@ -117,6 +117,12 @@ main{max-width:1320px;margin:22px auto 60px;padding:0 24px}
 .stat-chip.flag{background:var(--bad-soft);color:var(--bad);border-color:rgba(125,31,44,.2)}
 .stat-chip.ok{background:var(--good-soft);color:var(--good);border-color:rgba(6,106,82,.2)}
 
+.sc-types{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:4px}
+.type-chip{font-size:.7rem;font-weight:800;padding:3px 11px;border-radius:20px;color:#fff;letter-spacing:.01em}
+.type-IN{background:#0d849c}
+.type-FMA_IN{background:#0d2f40}
+.type-PRE_RAIN{background:#2f8f4e}
+.type-OTHER{background:#6d8794}
 .sc-foot{display:flex;justify-content:flex-end;align-items:center;margin-inline-start:4px;padding-top:10px;border-top:1px dashed var(--line)}
 .sc-date{font-size:.72rem;color:var(--faint);font-weight:600}
 
@@ -189,6 +195,7 @@ main{max-width:1320px;margin:22px auto 60px;padding:0 24px}
         <input id="search" placeholder="ابحث باسم المدرسة، أو الرقم الوزاري، أو الموقع، أو الحي...">
       </div>
       <div class="field"><select id="regionFilter"><option value="">جميع المناطق</option></select></div>
+      <div class="field"><select id="typeFilter"><option value="">جميع أنواع الفحص</option></select></div>
       <div class="field"><select id="ratingFilter"><option value="">جميع التقييمات</option></select></div>
       <div class="field"><select id="sortSelect">
         <option value="date_desc">الأحدث إنجازًا أولًا</option>
@@ -284,13 +291,38 @@ function ratingLabel(rating){
 // يحسب كل الإحصاءات اللازمة لعرض مدرسة واحدة: عدد أوامر العمل، عدد الصور،
 // تاريخ آخر إنجاز، كل التقييمات العامة المسجَّلة لها، وأسوأ تصنيف من بينها
 // (يُستخدم في تحديد المدارس التي تحتاج متابعة فعليًا)
+// أسماء أنواع الفحص كما تظهر في TFMP: نستخدم الاسم المحفوظ مع كل أمر شغل (عربي ثم إنجليزي)،
+// وهذه القائمة احتياطية فقط للبيانات القديمة التي لم يُحفظ فيها اسم النوع
+const TEMPLATE_FALLBACK = {
+  IN: 'فحص دوري (Inspection)', FMA_IN: 'فحص المشرف الميداني (FMA Inspection)',
+  PRE_RAIN: 'فحص ما قبل موسم الأمطار (Pre_Rain)', CA: 'تقييم الحالة (Condition Assessment)',
+  SA: 'SA', FMMA_FS: 'قائمة فحص المشرف الميداني FMMA (FMMA Field Supervisor Checklist)',
+  IR: 'مراجعة الفحص (Inspection Review)'
+};
+const TEMPLATE_COLORS = ['#0d849c','#0d2f40','#2f8f4e','#b08a4e','#8b4fe0','#c23670','#c07a14','#3a4f5c'];
+const typeNames = {}; // رمز النوع -> الاسم المعروض (يُملأ من البيانات)
+function tplKey(data){ return (data && data.template) || 'IN'; }
+function tplName(data){
+  var k = tplKey(data);
+  var ar = data && data.template_name_ar, en = data && data.template_name_en;
+  if (ar && en) return ar + ' (' + en + ')';
+  return ar || en || TEMPLATE_FALLBACK[k] || k;
+}
+function tplLabel(data){ return tplName(data); }
+function tplColor(k){
+  var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
+  return TEMPLATE_COLORS[h % TEMPLATE_COLORS.length];
+}
+
 function schoolStats(school){
   const orders = Object.entries(school.workOrders || {});
   let photoCount = 0, lastDate = null;
   const ratings = new Set();
   let worstTone = null; // null = لا يوجد تقييم مسجَّل بعد
   const toneRank = { bad: 2, neutral: 1, good: 0 };
+  const types = {};
   orders.forEach(([wo, data])=>{
+    var tk = tplKey(data); types[tk] = (types[tk] || 0) + 1; typeNames[tk] = tplName(data);
     Object.values(data.photos_by_area || {}).forEach(list=>{ photoCount += list.length; });
     if(data.completion_date && (!lastDate || data.completion_date > lastDate)) lastDate = data.completion_date;
     if(data.overall_rating){
@@ -299,7 +331,7 @@ function schoolStats(school){
       if(worstTone === null || toneRank[tone] > toneRank[worstTone]) worstTone = tone;
     }
   });
-  return { woCount: orders.length, photoCount, lastDate, ratings, worstTone };
+  return { woCount: orders.length, photoCount, lastDate, ratings, worstTone, types };
 }
 
 Promise.all([
@@ -337,6 +369,14 @@ function buildFilters(){
   [...ratings].sort((a,b)=> ratingLabel(a).localeCompare(ratingLabel(b),'ar')).forEach(r=>{
     const o = document.createElement('option'); o.value = r; o.textContent = ratingLabel(r); ratingSel.appendChild(o);
   });
+  const typeSel = document.getElementById('typeFilter');
+  const typeKeys = new Set();
+  Object.values(schools).forEach(s => Object.values(s.workOrders || {}).forEach(d => typeKeys.add(tplKey(d))));
+  Object.values(schools).forEach(s => schoolStats(s));
+  [...typeKeys].forEach(k => {
+    const o = document.createElement('option'); o.value = k; o.textContent = typeNames[k] || TEMPLATE_FALLBACK[k] || k; typeSel.appendChild(o);
+  });
+  typeSel.addEventListener('change', render);
   regionSel.addEventListener('change', render);
   ratingSel.addEventListener('change', render);
   document.getElementById('sortSelect').addEventListener('change', render);
@@ -346,9 +386,11 @@ function filteredEntries(){
   const q = document.getElementById('search').value.trim().toLowerCase();
   const regionFilter = document.getElementById('regionFilter').value;
   const ratingFilter = document.getElementById('ratingFilter').value;
+  const typeFilter = document.getElementById('typeFilter').value;
 
   return Object.entries(schools).filter(([code, school])=>{
     if(regionFilter && school.site !== regionFilter) return false;
+    if(typeFilter && !(typeFilter in schoolStats(school).types)) return false;
     if(ratingFilter && !schoolStats(school).ratings.has(ratingFilter)) return false;
     if(q){
       const hit = (school.name||'').toLowerCase().includes(q)
@@ -449,6 +491,9 @@ function render(){
     const statusClass = stats.worstTone === 'bad' ? 'warn' : (stats.worstTone === 'good' ? 'ok' : 'neutral');
     return (
       '<div class="school-card ' + statusClass + '" data-code="' + code.replace(/"/g,'&quot;') + '">' +
+        '<div class="sc-types">' + Object.entries(stats.types).map(function(e){
+          return '<span class="type-chip" style="background:' + tplColor(e[0]) + '">' + (typeNames[e[0]] || TEMPLATE_FALLBACK[e[0]] || e[0]) + (e[1] > 1 ? ' × ' + e[1] : '') + '</span>';
+        }).join('') + '</div>' +
         '<div class="sc-top">' +
           '<div class="school-icon ' + statusClass + '">' + statusIcon + '</div>' +
           '<div class="sc-text">' +
@@ -523,7 +568,7 @@ function openModal(code){
 
       return (
         '<div class="wo-block">' +
-          '<div class="wo-title">أمر العمل: <span class="mono">' + wo + '</span>' + (data.assignment_month ? ' — ' + data.assignment_month : '') + '</div>' +
+          '<div class="wo-title"><span class="type-chip" style="background:' + tplColor(tplKey(data)) + '">' + tplLabel(data) + '</span> أمر العمل: <span class="mono">' + wo + '</span>' + (data.assignment_month ? ' — ' + data.assignment_month : '') + '</div>' +
           '<div class="wo-meta">' + metaParts.join(' — ') + '</div>' +
           areasHtml +
         '</div>'
@@ -562,6 +607,7 @@ document.getElementById('clearBtn').addEventListener('click', ()=>{
   document.getElementById('search').value = '';
   document.getElementById('regionFilter').value = '';
   document.getElementById('ratingFilter').value = '';
+  document.getElementById('typeFilter').value = '';
   document.getElementById('sortSelect').value = 'date_desc';
   render();
 });
