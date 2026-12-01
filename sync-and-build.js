@@ -259,6 +259,9 @@ if (process.env.RESET_ALL === 'true') {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   progressLog = [];
   try {
+    // يجب ضبط هوية git قبل أي commit (كانت تُضبط لاحقًا فقط، فكان commit التصفير يفشل)
+    execSync('git config user.name "tfmp-bot"', { cwd: __dirname });
+    execSync('git config user.email "actions@github.com"', { cwd: __dirname });
     execSync('git add -A -- docs data', { cwd: __dirname, stdio: 'ignore' });
     execSync('git commit -q -m "تصفير كامل: حذف الصور والبيانات القديمة"', { cwd: __dirname, stdio: 'ignore' });
     execSync('git push -q', { cwd: __dirname, stdio: 'ignore' });
