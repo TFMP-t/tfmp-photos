@@ -93573,5 +93573,1164 @@
         }
       }
     }
+  },
+  "SB901536": {
+    "name": "المتوسطة الحادية عشرة بالمدينة",
+    "site": "MADINAH",
+    "neighbourhood": "حي ام خالد",
+    "ministry_id": "S-41824",
+    "geo": {
+      "latitude": "24.4216470",
+      "longitude": "39.5440388"
+    },
+    "workOrders": {
+      "WO-202611-06984": {
+        "template": "IN",
+        "status": "COMPLETED",
+        "assignment_month": "2026-11",
+        "inspection_cycle": 1,
+        "start_date": "2026-11-19T06:32:39.537Z",
+        "completion_date": "2026-11-19T07:10:45.554Z",
+        "total_work_time_min": 38,
+        "inspector_username": "w.almohammadi",
+        "inspector_fullname": "Waad Almohammadi",
+        "risk_score": "0.002",
+        "overall_rating": "Good",
+        "overall_rating_remarks": null,
+        "performance_ratings": {
+          "client_value": "Good",
+          "hse_compliance": "Good",
+          "responsiveness": "Good",
+          "workforce_prof": "Good",
+          "service_quality": "Good",
+          "supervision_comm": "Good"
+        },
+        "photos_by_area": {
+          "FLS": [
+            {
+              "filename": "WO-202611-06984_FLS_1.jpg",
+              "url": "photos/SB901536/WO-202611-06984_WO-202611-06984_FLS_1.jpg",
+              "captured_at": "2026-11-19 10:10:45.621718+03"
+            }
+          ],
+          "EMERG": [
+            {
+              "filename": "WO-202611-06984_EMERG_1.jpg",
+              "url": "photos/SB901536/WO-202611-06984_WO-202611-06984_EMERG_1.jpg",
+              "captured_at": "2026-11-19 10:10:45.621718+03"
+            }
+          ]
+        },
+        "sections": {
+          "BACKUP": {
+            "section": "A",
+            "name_en": "Backup Power Systems",
+            "name_ar": "أنظمة الطاقة الاحتياطية",
+            "inspection_focus": [],
+            "findings": "",
+            "finding_ar": "",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "NOT_APPLICABLE"
+          },
+          "CIVIL": {
+            "section": "A",
+            "name_en": "Civil & Structural Works",
+            "name_ar": "الأعمال المدنية والإنشائية",
+            "inspection_focus": [
+              "Walls",
+              "Ceilings",
+              "Floors"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "ELEC": {
+            "section": "A",
+            "name_en": "Electrical Systems",
+            "name_ar": "الأنظمة الكهربائية",
+            "inspection_focus": [
+              "Distribution Panels",
+              "Lighting"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "FLS": {
+            "section": "A",
+            "name_en": "Fire & Life Safety Systems",
+            "name_ar": "أنظمة الحريق والسلامة",
+            "inspection_focus": [
+              "Fire Pump",
+              "Fire Alarm"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "PPM Failure",
+            "root_cause_ar": "إخفاق في الصيانة الوقائية المخططة",
+            "overall_remarks": "جرس الانذار لا يعمل",
+            "availability": "AVAILABLE"
+          },
+          "HVAC": {
+            "section": "A",
+            "name_en": "HVAC System",
+            "name_ar": "نظام التكييف والتهوية",
+            "inspection_focus": [
+              "Split Unit",
+              "Window AC"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "LIFT": {
+            "section": "A",
+            "name_en": "Lifts & Escalators",
+            "name_ar": "المصاعد والسلالم المتحركة",
+            "inspection_focus": [],
+            "findings": "",
+            "finding_ar": "",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "NOT_APPLICABLE"
+          },
+          "PLUMB": {
+            "section": "A",
+            "name_en": "Plumbing Systems",
+            "name_ar": "أنظمة السباكة",
+            "inspection_focus": [
+              "Valves",
+              "Pumps",
+              "Water Tanks"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "SOUND": {
+            "section": "A",
+            "name_en": "Sound & PA System",
+            "name_ar": "نظام الصوت والنداء العام",
+            "inspection_focus": [
+              "Amplifiers & Controllers",
+              "Speakers",
+              "Microphones"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "SPORTS": {
+            "section": "A",
+            "name_en": "Playground Equipment & Sports Facilities",
+            "name_ar": "معدات الملاعب والمنشآت الرياضية",
+            "inspection_focus": [],
+            "findings": "",
+            "finding_ar": "",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "NOT_APPLICABLE"
+          },
+          "CLEAN": {
+            "section": "B",
+            "name_en": "Cleaning Services",
+            "name_ar": "خدمات النظافة",
+            "inspection_focus": [
+              "Washrooms",
+              "Classrooms"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "LANDSCAPE": {
+            "section": "B",
+            "name_en": "Landscaping Services",
+            "name_ar": "خدمات تنسيق المواقع",
+            "inspection_focus": [],
+            "findings": "",
+            "finding_ar": "",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "NOT_APPLICABLE"
+          },
+          "PEST": {
+            "section": "B",
+            "name_en": "Pest Control",
+            "name_ar": "مكافحة الآفات",
+            "inspection_focus": [
+              "Internal Areas"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "WASTE": {
+            "section": "B",
+            "name_en": "Waste Management",
+            "name_ar": "إدارة النفايات",
+            "inspection_focus": [
+              "Waste Bins"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "CHILD": {
+            "section": "C",
+            "name_en": "Child Safety & Access Control",
+            "name_ar": "سلامة الأطفال والتحكم في الدخول",
+            "inspection_focus": [
+              "Entry Gates",
+              "Classrooms"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "EMERG": {
+            "section": "C",
+            "name_en": "Emergency Preparedness",
+            "name_ar": "الاستعداد للطوارئ",
+            "inspection_focus": [
+              "Fire Exits",
+              "Assembly Points"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "PPM Failure",
+            "root_cause_ar": "إخفاق في الصيانة الوقائية المخططة",
+            "overall_remarks": "باب الطوارئ غير مهيئ ",
+            "availability": "AVAILABLE"
+          },
+          "HYGIENE": {
+            "section": "C",
+            "name_en": "Environmental Hygiene & Health",
+            "name_ar": "النظافة البيئية والصحة",
+            "inspection_focus": [
+              "Washrooms"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "SAFETY": {
+            "section": "C",
+            "name_en": "Safety Compliance",
+            "name_ar": "الالتزام بالسلامة",
+            "inspection_focus": [
+              "PPE"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "BEHAV": {
+            "section": "D",
+            "name_en": "Behaviour & Safeguarding Awareness",
+            "name_ar": "الوعي بالسلوك ومتطلبات الحماية",
+            "inspection_focus": [
+              "Student Interaction"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "COMPETENCY": {
+            "section": "D",
+            "name_en": "Workforce Performance",
+            "name_ar": "أداء القوى العاملة",
+            "inspection_focus": [
+              "Cleaners"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "ETHICS": {
+            "section": "D",
+            "name_en": "Ethics & Professional Conduct",
+            "name_ar": "الأخلاقيات والسلوك المهني",
+            "inspection_focus": [
+              "Respectful Behaviour"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "SUPER": {
+            "section": "D",
+            "name_en": "Supervision Effectiveness",
+            "name_ar": "فعالية الإشراف",
+            "inspection_focus": [],
+            "findings": "",
+            "finding_ar": "",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "NOT_APPLICABLE"
+          }
+        },
+        "findingsMap": {
+          "BACKUP": {
+            "en": "Backup Power Systems",
+            "finding": ""
+          },
+          "CIVIL": {
+            "en": "Civil & Structural Works",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "ELEC": {
+            "en": "Electrical Systems",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "FLS": {
+            "en": "Fire & Life Safety Systems",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "HVAC": {
+            "en": "HVAC System",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "LIFT": {
+            "en": "Lifts & Escalators",
+            "finding": ""
+          },
+          "PLUMB": {
+            "en": "Plumbing Systems",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "SOUND": {
+            "en": "Sound & PA System",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "SPORTS": {
+            "en": "Playground Equipment & Sports Facilities",
+            "finding": ""
+          },
+          "CLEAN": {
+            "en": "Cleaning Services",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "LANDSCAPE": {
+            "en": "Landscaping Services",
+            "finding": ""
+          },
+          "PEST": {
+            "en": "Pest Control",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "WASTE": {
+            "en": "Waste Management",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "CHILD": {
+            "en": "Child Safety & Access Control",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "EMERG": {
+            "en": "Emergency Preparedness",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "HYGIENE": {
+            "en": "Environmental Hygiene & Health",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "SAFETY": {
+            "en": "Safety Compliance",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "BEHAV": {
+            "en": "Behaviour & Safeguarding Awareness",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "COMPETENCY": {
+            "en": "Workforce Performance",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "ETHICS": {
+            "en": "Ethics & Professional Conduct",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "SUPER": {
+            "en": "Supervision Effectiveness",
+            "finding": ""
+          }
+        }
+      }
+    }
+  },
+  "SB903172": {
+    "name": "الحسينية الابتدائية",
+    "site": "MAKKAH",
+    "neighbourhood": "الحسينية",
+    "ministry_id": "26113",
+    "geo": {
+      "latitude": "21.3182000",
+      "longitude": "39.8931000"
+    },
+    "workOrders": {
+      "WO-202611-03404": {
+        "template": "IN",
+        "status": "COMPLETED",
+        "assignment_month": "2026-11",
+        "inspection_cycle": 1,
+        "start_date": "2026-11-01T04:35:06.594Z",
+        "completion_date": "2026-11-01T05:20:15.806Z",
+        "total_work_time_min": 45,
+        "inspector_username": "a.alemam",
+        "inspector_fullname": "Ameen Alemam",
+        "risk_score": "0.001",
+        "overall_rating": "Fair",
+        "overall_rating_remarks": null,
+        "performance_ratings": {
+          "client_value": "Fair",
+          "hse_compliance": "Fair",
+          "responsiveness": "Fair",
+          "workforce_prof": "Fair",
+          "service_quality": "Fair",
+          "supervision_comm": "Fair"
+        },
+        "photos_by_area": {
+          "HVAC": [
+            {
+              "filename": "WO-202611-03404_HVAC_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_HVAC_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_HVAC_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_HVAC_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_HVAC_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_HVAC_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "ELEC": [
+            {
+              "filename": "WO-202611-03404_ELEC_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_ELEC_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_ELEC_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_ELEC_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_ELEC_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_ELEC_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "PLUMB": [
+            {
+              "filename": "WO-202611-03404_PLUMB_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_PLUMB_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_PLUMB_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_PLUMB_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_PLUMB_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_PLUMB_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_PLUMB_4.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_PLUMB_4.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "FLS": [
+            {
+              "filename": "WO-202611-03404_FLS_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_FLS_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_FLS_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_FLS_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_FLS_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_FLS_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_FLS_4.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_FLS_4.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "CIVIL": [
+            {
+              "filename": "WO-202611-03404_CIVIL_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CIVIL_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_CIVIL_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CIVIL_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_CIVIL_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CIVIL_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_CIVIL_4.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CIVIL_4.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "SPORTS": [
+            {
+              "filename": "WO-202611-03404_SPORTS_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_SPORTS_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_SPORTS_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_SPORTS_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_SPORTS_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_SPORTS_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_SPORTS_4.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_SPORTS_4.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "SOUND": [
+            {
+              "filename": "WO-202611-03404_SOUND_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_SOUND_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_SOUND_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_SOUND_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "CLEAN": [
+            {
+              "filename": "WO-202611-03404_CLEAN_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CLEAN_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_CLEAN_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CLEAN_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_CLEAN_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CLEAN_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_CLEAN_4.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CLEAN_4.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "WASTE": [
+            {
+              "filename": "WO-202611-03404_WASTE_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_WASTE_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_WASTE_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_WASTE_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_WASTE_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_WASTE_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "PEST": [
+            {
+              "filename": "WO-202611-03404_PEST_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_PEST_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_PEST_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_PEST_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_PEST_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_PEST_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_PEST_4.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_PEST_4.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "SAFETY": [
+            {
+              "filename": "WO-202611-03404_SAFETY_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_SAFETY_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_SAFETY_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_SAFETY_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_SAFETY_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_SAFETY_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "EMERG": [
+            {
+              "filename": "WO-202611-03404_EMERG_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_EMERG_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_EMERG_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_EMERG_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "CHILD": [
+            {
+              "filename": "WO-202611-03404_CHILD_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CHILD_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_CHILD_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CHILD_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_CHILD_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CHILD_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_CHILD_4.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_CHILD_4.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ],
+          "HYGIENE": [
+            {
+              "filename": "WO-202611-03404_HYGIENE_1.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_HYGIENE_1.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_HYGIENE_2.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_HYGIENE_2.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            },
+            {
+              "filename": "WO-202611-03404_HYGIENE_3.jpg",
+              "url": "photos/SB903172/WO-202611-03404_WO-202611-03404_HYGIENE_3.jpg",
+              "captured_at": "2026-11-01 08:20:15.920331+03"
+            }
+          ]
+        },
+        "sections": {
+          "BACKUP": {
+            "section": "A",
+            "name_en": "Backup Power Systems",
+            "name_ar": "أنظمة الطاقة الاحتياطية",
+            "inspection_focus": [],
+            "findings": "",
+            "finding_ar": "",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "NOT_APPLICABLE"
+          },
+          "CIVIL": {
+            "section": "A",
+            "name_en": "Civil & Structural Works",
+            "name_ar": "الأعمال المدنية والإنشائية",
+            "inspection_focus": [
+              "Walls",
+              "Floors",
+              "Ceilings",
+              "Others"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "Supervision / QC Gap",
+            "root_cause_ar": "فجوة في الإشراف / ضبط الجودة",
+            "overall_remarks": "عدد كبير من الشروخات و التقشرات بالجدران وأسوار المبنى واثار رطوبة مما يستلزم معالجة جميع الملاحظات الانشائية.\nاعادة دهان جدران الفصول والاسقف \nمعالجة المظلات \nصيانةالدفاشات",
+            "availability": "AVAILABLE"
+          },
+          "ELEC": {
+            "section": "A",
+            "name_en": "Electrical Systems",
+            "name_ar": "الأنظمة الكهربائية",
+            "inspection_focus": [
+              "Distribution Panels",
+              "Lighting",
+              "Emergency Power",
+              "Others"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "PPM Failure",
+            "root_cause_ar": "إخفاق في الصيانة الوقائية المخططة",
+            "overall_remarks": "صيانة لمبات الانارة بالدورات المياه وتثبيت الغطاء .\nصيانة لوحة التوزيع الرئيسية ",
+            "availability": "AVAILABLE"
+          },
+          "FLS": {
+            "section": "A",
+            "name_en": "Fire & Life Safety Systems",
+            "name_ar": "أنظمة الحريق والسلامة",
+            "inspection_focus": [
+              "Fire Alarm",
+              "Fire Pump",
+              "Extinguishers",
+              "Others"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "Supervision / QC Gap",
+            "root_cause_ar": "فجوة في الإشراف / ضبط الجودة",
+            "overall_remarks": "استبدال طفايات الحريق التالفه وتاكد من ضغطها \nباب الطوارئ لا يطابق معايير السلامة ",
+            "availability": "AVAILABLE"
+          },
+          "HVAC": {
+            "section": "A",
+            "name_en": "HVAC System",
+            "name_ar": "نظام التكييف والتهوية",
+            "inspection_focus": [
+              "Split Unit",
+              "Central AC",
+              "Window AC",
+              "Others"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "PPM Failure",
+            "root_cause_ar": "إخفاق في الصيانة الوقائية المخططة",
+            "overall_remarks": "3 مكيفات الاسبيلت بالفناء الداخلي لا تبرد \nتثبيت اوجه امكيفات الشباك وناكد من حالتها ",
+            "availability": "AVAILABLE"
+          },
+          "LIFT": {
+            "section": "A",
+            "name_en": "Lifts & Escalators",
+            "name_ar": "المصاعد والسلالم المتحركة",
+            "inspection_focus": [],
+            "findings": "",
+            "finding_ar": "",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "NOT_APPLICABLE"
+          },
+          "PLUMB": {
+            "section": "A",
+            "name_en": "Plumbing Systems",
+            "name_ar": "أنظمة السباكة",
+            "inspection_focus": [
+              "Pumps",
+              "Valves",
+              "Water Tanks",
+              "Others"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "PPM Failure",
+            "root_cause_ar": "إخفاق في الصيانة الوقائية المخططة",
+            "overall_remarks": "استبدال مراوح الشفط الضعيفة \nصيانة البرادات \nصيانة السيفونات و الشطافات ",
+            "availability": "AVAILABLE"
+          },
+          "SOUND": {
+            "section": "A",
+            "name_en": "Sound & PA System",
+            "name_ar": "نظام الصوت والنداء العام",
+            "inspection_focus": [
+              "Amplifiers & Controllers",
+              "Speakers",
+              "Microphones"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "PPM Failure",
+            "root_cause_ar": "إخفاق في الصيانة الوقائية المخططة",
+            "overall_remarks": "تم الرفع مسبقاً ولم يتم المعالجة تراكم الغبار والاتربه على السماعات مما يدل تدني مستوى الصيانة الوقائية ",
+            "availability": "AVAILABLE"
+          },
+          "SPORTS": {
+            "section": "A",
+            "name_en": "Playground Equipment & Sports Facilities",
+            "name_ar": "معدات الملاعب والمنشآت الرياضية",
+            "inspection_focus": [
+              "Play Equipment",
+              "Surfaces",
+              "Others",
+              "Fencing"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "Supervision / QC Gap",
+            "root_cause_ar": "فجوة في الإشراف / ضبط الجودة",
+            "overall_remarks": "يوجد قائم وعارض للمرمى غير ثابت مما يستلزم ضرورة المعالجة\nارضية المعلب سيئة مما قد يسبب اصابات للطلاب \n",
+            "availability": "AVAILABLE"
+          },
+          "CLEAN": {
+            "section": "B",
+            "name_en": "Cleaning Services",
+            "name_ar": "خدمات النظافة",
+            "inspection_focus": [
+              "Washrooms",
+              "Classrooms",
+              "Common Areas",
+              "Offices"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "Supervision / QC Gap",
+            "root_cause_ar": "فجوة في الإشراف / ضبط الجودة",
+            "overall_remarks": "تدنى مستوى النظافة و روائح كريهه بالدورات المياه \nاستبدال ادوات النظافة القديمة والمستهلكة .",
+            "availability": "AVAILABLE"
+          },
+          "LANDSCAPE": {
+            "section": "B",
+            "name_en": "Landscaping Services",
+            "name_ar": "خدمات تنسيق المواقع",
+            "inspection_focus": [],
+            "findings": "",
+            "finding_ar": "",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "NOT_APPLICABLE"
+          },
+          "PEST": {
+            "section": "B",
+            "name_en": "Pest Control",
+            "name_ar": "مكافحة الآفات",
+            "inspection_focus": [
+              "External Areas",
+              "Internal Areas",
+              "Food Preparation Areas"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "PPM Failure",
+            "root_cause_ar": "إخفاق في الصيانة الوقائية المخططة",
+            "overall_remarks": "تراكم اعشاش الطيور بالفناء الخارجي \n",
+            "availability": "AVAILABLE"
+          },
+          "WASTE": {
+            "section": "B",
+            "name_en": "Waste Management",
+            "name_ar": "إدارة النفايات",
+            "inspection_focus": [
+              "Waste Bins",
+              "Compactor",
+              "Collection Points",
+              "Others"
+            ],
+            "findings": "Major Non-Conformance",
+            "finding_ar": "عدم مطابقة جسيمة",
+            "root_cause": "Sub-contractor / Vendor Non-Compliance",
+            "root_cause_ar": "عدم التزام المقاول الفرعي / المورد",
+            "overall_remarks": "سلة مهملا غير مطابقة للمواصفات المطلوبة ",
+            "availability": "AVAILABLE"
+          },
+          "CHILD": {
+            "section": "C",
+            "name_en": "Child Safety & Access Control",
+            "name_ar": "سلامة الأطفال والتحكم في الدخول",
+            "inspection_focus": [
+              "Entry Gates",
+              "Classrooms",
+              "Playgrounds",
+              "Others"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "EMERG": {
+            "section": "C",
+            "name_en": "Emergency Preparedness",
+            "name_ar": "الاستعداد للطوارئ",
+            "inspection_focus": [
+              "Fire Exits",
+              "Assembly Points",
+              "First Aid",
+              "Others"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "HYGIENE": {
+            "section": "C",
+            "name_en": "Environmental Hygiene & Health",
+            "name_ar": "النظافة البيئية والصحة",
+            "inspection_focus": [
+              "Washrooms",
+              "Cafeteria",
+              "Drinking Water Points",
+              "Others"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "SAFETY": {
+            "section": "C",
+            "name_en": "Safety Compliance",
+            "name_ar": "الالتزام بالسلامة",
+            "inspection_focus": [
+              "PPE",
+              "Signage",
+              "Barricading",
+              "Others"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "BEHAV": {
+            "section": "D",
+            "name_en": "Behaviour & Safeguarding Awareness",
+            "name_ar": "الوعي بالسلوك ومتطلبات الحماية",
+            "inspection_focus": [
+              "Student Interaction",
+              "Classroom & Corridor Presence",
+              "Playground Areas"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "COMPETENCY": {
+            "section": "D",
+            "name_en": "Workforce Performance",
+            "name_ar": "أداء القوى العاملة",
+            "inspection_focus": [
+              "Technicians",
+              "Cleaners",
+              "Others"
+            ],
+            "findings": "Minor Non-Conformance",
+            "finding_ar": "عدم مطابقة طفيفة",
+            "root_cause": "Training / Competency Gap",
+            "root_cause_ar": "فجوة في التدريب / الكفاءة",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "ETHICS": {
+            "section": "D",
+            "name_en": "Ethics & Professional Conduct",
+            "name_ar": "الأخلاقيات والسلوك المهني",
+            "inspection_focus": [
+              "Cultural Sensitivity",
+              "Respectful Behaviour",
+              "Accountability",
+              "Others"
+            ],
+            "findings": "Meets Standards",
+            "finding_ar": "مستوفٍ للمعايير",
+            "root_cause": "",
+            "root_cause_ar": "",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          },
+          "SUPER": {
+            "section": "D",
+            "name_en": "Supervision Effectiveness",
+            "name_ar": "فعالية الإشراف",
+            "inspection_focus": [
+              "Site Lead",
+              "Supervisor",
+              "Shift In-charge",
+              "Others"
+            ],
+            "findings": "Minor Non-Conformance",
+            "finding_ar": "عدم مطابقة طفيفة",
+            "root_cause": "Supervision / QC Gap",
+            "root_cause_ar": "فجوة في الإشراف / ضبط الجودة",
+            "overall_remarks": "",
+            "availability": "AVAILABLE"
+          }
+        },
+        "findingsMap": {
+          "BACKUP": {
+            "en": "Backup Power Systems",
+            "finding": ""
+          },
+          "CIVIL": {
+            "en": "Civil & Structural Works",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "ELEC": {
+            "en": "Electrical Systems",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "FLS": {
+            "en": "Fire & Life Safety Systems",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "HVAC": {
+            "en": "HVAC System",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "LIFT": {
+            "en": "Lifts & Escalators",
+            "finding": ""
+          },
+          "PLUMB": {
+            "en": "Plumbing Systems",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "SOUND": {
+            "en": "Sound & PA System",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "SPORTS": {
+            "en": "Playground Equipment & Sports Facilities",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "CLEAN": {
+            "en": "Cleaning Services",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "LANDSCAPE": {
+            "en": "Landscaping Services",
+            "finding": ""
+          },
+          "PEST": {
+            "en": "Pest Control",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "WASTE": {
+            "en": "Waste Management",
+            "finding": "عدم مطابقة جسيمة"
+          },
+          "CHILD": {
+            "en": "Child Safety & Access Control",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "EMERG": {
+            "en": "Emergency Preparedness",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "HYGIENE": {
+            "en": "Environmental Hygiene & Health",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "SAFETY": {
+            "en": "Safety Compliance",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "BEHAV": {
+            "en": "Behaviour & Safeguarding Awareness",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "COMPETENCY": {
+            "en": "Workforce Performance",
+            "finding": "عدم مطابقة طفيفة"
+          },
+          "ETHICS": {
+            "en": "Ethics & Professional Conduct",
+            "finding": "مستوفٍ للمعايير"
+          },
+          "SUPER": {
+            "en": "Supervision Effectiveness",
+            "finding": "عدم مطابقة طفيفة"
+          }
+        }
+      }
+    }
   }
 }
