@@ -22158,5 +22158,2690 @@
         "findingsMap": {}
       }
     }
+  },
+  "SB900826": {
+    "name": "غران المتوسطة",
+    "site": "JEDDAH",
+    "neighbourhood": "حي غران",
+    "ministry_id": "32495",
+    "geo": {
+      "latitude": "21.9745840",
+      "longitude": "39.3698692"
+    },
+    "workOrders": {
+      "WO-202611-01233": {
+        "template": "FMMA_FS",
+        "template_name_ar": "قائمة تفتيش المشرف الميداني (FMMA)",
+        "template_name_en": "FMMA Field Supervisor Checklist",
+        "status": "COMPLETED",
+        "assignment_month": "2026-11",
+        "inspection_cycle": 1,
+        "start_date": "2026-11-30T07:25:30.362Z",
+        "completion_date": "2026-11-30T09:29:12.300Z",
+        "total_work_time_min": 123,
+        "inspector_username": "h.madani",
+        "inspector_fullname": "Hisham Madani",
+        "risk_score": "0.004",
+        "overall_rating": null,
+        "overall_rating_remarks": null,
+        "performance_ratings": null,
+        "photos_by_area": {
+          "checklist": [
+            {
+              "filename": "WO-202611-01233_CLN.7.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.7.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CIV.3.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CIV.3.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CIV.2.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CIV.2.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.7.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.7.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.7.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.7.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.7.04_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.7.04_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.7.05_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.7.05_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CIV.3.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CIV.3.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.7.06_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.7.06_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.7.08_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.7.08_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.3.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.3.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.3.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.3.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HSE.2.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HSE.2.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HSE.2.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HSE.2.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CIV.1.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CIV.1.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HSE.2.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HSE.2.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HSE.2.04_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HSE.2.04_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HSE.1.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HSE.1.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HSE.1.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HSE.1.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.5.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.5.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HSE.1.04_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HSE.1.04_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HSE.1.05_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HSE.1.05_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HSE.3.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HSE.3.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.2.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.2.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.3.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.3.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.3.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.3.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.3.04_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.3.04_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.4.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.4.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.4.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.4.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.5.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.5.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.5.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.5.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.5.04_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.5.04_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.5.05_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.5.05_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CIV.1.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CIV.1.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CIV.2.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CIV.2.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CIV.2.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CIV.2.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.2.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.2.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.2.04_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.2.04_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.2.05_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.2.05_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.3.05_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.3.05_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.6.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.6.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.6.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.6.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.6.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.6.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.3.06_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.3.06_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.3.07_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.3.07_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.2.06_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.2.06_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.2.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.2.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.2.02_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.2.02_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.2.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.2.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HVAC.2.01_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HVAC.2.01_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HVAC.2.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HVAC.2.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HVAC.2.04_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HVAC.2.04_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HVAC.2.05_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HVAC.2.05_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HVAC.2.06_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HVAC.2.06_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_HVAC.2.07_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_HVAC.2.07_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CIV.1.03_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CIV.1.03_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.3.08_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.3.08_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.3.09_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.3.09_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_CLN.7.11_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_CLN.7.11_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            },
+            {
+              "filename": "WO-202611-01233_OM.2.07_1.jpg",
+              "url": "photos/SB900826/WO-202611-01233_WO-202611-01233_OM.2.07_1.avif",
+              "captured_at": "2026-11-30 12:29:13.218307+03"
+            }
+          ]
+        },
+        "sections": {},
+        "findingsMap": {}
+      }
+    }
+  },
+  "SB902499": {
+    "name": "عتاب بن أسيد الثانوية - مسارات",
+    "site": "ALTAIF",
+    "neighbourhood": "حي القاعية",
+    "ministry_id": "M3929915",
+    "geo": {
+      "latitude": "21.6803300",
+      "longitude": "42.6939000"
+    },
+    "workOrders": {
+      "WO-202611-00696": {
+        "template": "FMMA_FS",
+        "template_name_ar": "قائمة تفتيش المشرف الميداني (FMMA)",
+        "template_name_en": "FMMA Field Supervisor Checklist",
+        "status": "COMPLETED",
+        "assignment_month": "2026-11",
+        "inspection_cycle": 1,
+        "start_date": "2026-11-30T07:10:05.978Z",
+        "completion_date": "2026-11-30T09:17:15.863Z",
+        "total_work_time_min": 127,
+        "inspector_username": "f.alsubaie",
+        "inspector_fullname": "Fayez Al Subaie",
+        "risk_score": "0.008",
+        "overall_rating": null,
+        "overall_rating_remarks": null,
+        "performance_ratings": null,
+        "photos_by_area": {
+          "checklist": [
+            {
+              "filename": "WO-202611-00696_CLN.7.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.7.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CIV.3.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CIV.3.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.2.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.2.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CIV.2.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CIV.2.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.7.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.7.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.7.03_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.7.03_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.7.04_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.7.04_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.7.05_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.7.05_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.7.08_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.7.08_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.3.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.3.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.3.03_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.3.03_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.9.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.9.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HSE.2.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HSE.2.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HSE.2.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HSE.2.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HSE.1.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HSE.1.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HSE.1.03_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HSE.1.03_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.5.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.5.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HSE.1.04_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HSE.1.04_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HSE.1.05_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HSE.1.05_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.2.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.2.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.3.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.3.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.3.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.3.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.3.03_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.3.03_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.3.04_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.3.04_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.4.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.4.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.4.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.4.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.5.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.5.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.5.03_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.5.03_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.5.04_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.5.04_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.5.05_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.5.05_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CIV.1.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CIV.1.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CIV.2.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CIV.2.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CIV.2.03_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CIV.2.03_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.2.03_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.2.03_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.2.04_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.2.04_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.2.05_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.2.05_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.3.05_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.3.05_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.6.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.6.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.6.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.6.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.6.03_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.6.03_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.3.06_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.3.06_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.3.07_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.3.07_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.2.06_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.2.06_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.2.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.2.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.2.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.2.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HVAC.2.01_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HVAC.2.01_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HVAC.2.02_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HVAC.2.02_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HVAC.2.03_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HVAC.2.03_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HVAC.2.04_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HVAC.2.04_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HVAC.2.05_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HVAC.2.05_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HVAC.2.06_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HVAC.2.06_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HVAC.2.07_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HVAC.2.07_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_HVAC.2.08_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_HVAC.2.08_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CIV.1.03_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CIV.1.03_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.3.08_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.3.08_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_CLN.7.10_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_CLN.7.10_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.3.09_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.3.09_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            },
+            {
+              "filename": "WO-202611-00696_OM.2.10_1.jpg",
+              "url": "photos/SB902499/WO-202611-00696_WO-202611-00696_OM.2.10_1.avif",
+              "captured_at": "2026-11-30 12:17:15.928339+03"
+            }
+          ]
+        },
+        "sections": {},
+        "findingsMap": {}
+      }
+    }
+  },
+  "SB900523": {
+    "name": "عبدالله بن رواحة الابتدائية",
+    "site": "JEDDAH",
+    "neighbourhood": "حي الفضيلة",
+    "ministry_id": "32201",
+    "geo": {
+      "latitude": "21.3017400",
+      "longitude": "39.2650900"
+    },
+    "workOrders": {
+      "WO-202611-01360": {
+        "template": "FMMA_FS",
+        "template_name_ar": "قائمة تفتيش المشرف الميداني (FMMA)",
+        "template_name_en": "FMMA Field Supervisor Checklist",
+        "status": "COMPLETED",
+        "assignment_month": "2026-11",
+        "inspection_cycle": 1,
+        "start_date": "2026-11-30T07:32:05.457Z",
+        "completion_date": "2026-11-30T09:26:26.851Z",
+        "total_work_time_min": 114,
+        "inspector_username": "n.alharthi",
+        "inspector_fullname": "Naif Alharthi",
+        "risk_score": "0.008",
+        "overall_rating": null,
+        "overall_rating_remarks": null,
+        "performance_ratings": null,
+        "photos_by_area": {
+          "checklist": [
+            {
+              "filename": "WO-202611-01360_CLN.7.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.7.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CIV.3.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CIV.3.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.2.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.2.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CIV.2.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CIV.2.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.7.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.7.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.7.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.7.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.7.04_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.7.04_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.7.05_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.7.05_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CIV.3.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CIV.3.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.7.06_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.7.06_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.7.07_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.7.07_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.7.08_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.7.08_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.3.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.3.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.3.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.3.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.9.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.9.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.2.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.2.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.2.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.2.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.2.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.2.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.2.04_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.2.04_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.1.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.1.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.1.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.1.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.5.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.5.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.1.04_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.1.04_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.1.05_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.1.05_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.3.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.3.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.2.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.2.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.3.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.3.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.3.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.3.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.3.04_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.3.04_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.4.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.4.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.5.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.5.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.5.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.5.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.5.04_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.5.04_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CIV.2.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CIV.2.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.2.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.2.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.5.06_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.5.06_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.3.05_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.3.05_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.9.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.9.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.9.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.9.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.6.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.6.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.6.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.6.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.6.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.6.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.3.06_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.3.06_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.2.06_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.2.06_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.2.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.2.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.2.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.2.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.2.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.2.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.1.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.1.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.1.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.1.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.1.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.1.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.1.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.1.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.8.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.8.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.8.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.8.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.8.04_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.8.04_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.8.05_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.8.05_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HVAC.2.01_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HVAC.2.01_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HVAC.2.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HVAC.2.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HVAC.2.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HVAC.2.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HVAC.2.04_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HVAC.2.04_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HVAC.2.05_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HVAC.2.05_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HVAC.2.06_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HVAC.2.06_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HVAC.2.08_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HVAC.2.08_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CIV.1.03_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CIV.1.03_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.3.08_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.3.08_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.7.10_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.7.10_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.3.09_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.3.09_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_CLN.7.11_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_CLN.7.11_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.1.06_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.1.06_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_HSE.3.02_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_HSE.3.02_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.2.07_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.2.07_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.2.09_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.2.09_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            },
+            {
+              "filename": "WO-202611-01360_OM.2.10_1.jpg",
+              "url": "photos/SB900523/WO-202611-01360_WO-202611-01360_OM.2.10_1.avif",
+              "captured_at": "2026-11-30 12:26:26.915888+03"
+            }
+          ]
+        },
+        "sections": {},
+        "findingsMap": {}
+      }
+    }
+  },
+  "SB900764": {
+    "name": "الطفولة المبكرة بابتدائية المنصاء",
+    "site": "JEDDAH",
+    "neighbourhood": "حي المنصا",
+    "ministry_id": "27725",
+    "geo": {
+      "latitude": "22.4339900",
+      "longitude": "39.5409100"
+    },
+    "workOrders": {
+      "WO-202611-00766": {
+        "template": "FMMA_FS",
+        "template_name_ar": "قائمة تفتيش المشرف الميداني (FMMA)",
+        "template_name_en": "FMMA Field Supervisor Checklist",
+        "status": "COMPLETED",
+        "assignment_month": "2026-11",
+        "inspection_cycle": 1,
+        "start_date": "2026-11-30T07:47:48.626Z",
+        "completion_date": "2026-11-30T08:49:43.781Z",
+        "total_work_time_min": 61,
+        "inspector_username": "o.alghamdi",
+        "inspector_fullname": "Othman Alghamdi",
+        "risk_score": "0.004",
+        "overall_rating": null,
+        "overall_rating_remarks": null,
+        "performance_ratings": null,
+        "photos_by_area": {
+          "checklist": [
+            {
+              "filename": "WO-202611-00766_CLN.7.01_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.01_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.01_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.01_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.01_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.01_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.01_4.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.01_4.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.3.01_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.3.01_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.3.01_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.3.01_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.3.01_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.3.01_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.2.01_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.2.01_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.2.01_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.2.01_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.2.01_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.2.01_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.02_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.02_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.02_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.02_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.02_4.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.02_4.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.03_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.03_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.03_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.03_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.04_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.04_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.04_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.04_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.04_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.04_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.05_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.05_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.3.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.3.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.06_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.06_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.06_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.06_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.4.01_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.4.01_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.08_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.08_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.2.01_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.2.01_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.2.01_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.2.01_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.2.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.2.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.2.02_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.2.02_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.2.02_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.2.02_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.2.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.2.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.2.04_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.2.04_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.1.01_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.1.01_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.1.01_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.1.01_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.1.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.1.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.1.02_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.1.02_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.1.02_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.1.02_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.1.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.1.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.1.03_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.1.03_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.5.01_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.5.01_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.1.04_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.1.04_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.1.04_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.1.04_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.3.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.3.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.3.02_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.3.02_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.3.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.3.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.3.04_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.3.04_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.4.01_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.4.01_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.4.01_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.4.01_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.4.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.4.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.5.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.5.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.5.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.5.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.5.04_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.5.04_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.5.05_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.5.05_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.5.05_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.5.05_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.1.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.1.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.1.02_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.1.02_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.1.02_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.1.02_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.2.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.2.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.2.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.2.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.2.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.2.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.2.03_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.2.03_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.2.04_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.2.04_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.2.05_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.2.05_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.05_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.05_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.05_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.05_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.6.01_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.6.01_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.6.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.6.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.6.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.6.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.6.03_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.6.03_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.06_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.06_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.06_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.06_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.06_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.06_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.07_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.07_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.2.06_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.2.06_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HVAC.2.01_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HVAC.2.01_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HVAC.2.01_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HVAC.2.01_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HVAC.2.01_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HVAC.2.01_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HVAC.2.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HVAC.2.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HVAC.2.03_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HVAC.2.03_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HVAC.2.04_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HVAC.2.04_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HVAC.2.04_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HVAC.2.04_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HVAC.2.05_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HVAC.2.05_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HVAC.2.06_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HVAC.2.06_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HVAC.2.06_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HVAC.2.06_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.1.03_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.1.03_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CIV.1.03_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CIV.1.03_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.08_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.08_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.09_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.09_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.3.09_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.3.09_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.11_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.11_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.11_2.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.11_2.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_CLN.7.11_3.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_CLN.7.11_3.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_HSE.3.02_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_HSE.3.02_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            },
+            {
+              "filename": "WO-202611-00766_OM.2.07_1.jpg",
+              "url": "photos/SB900764/WO-202611-00766_WO-202611-00766_OM.2.07_1.avif",
+              "captured_at": "2026-11-30 11:49:44.53887+03"
+            }
+          ]
+        },
+        "sections": {},
+        "findingsMap": {}
+      }
+    }
+  },
+  "SB903272": {
+    "name": "الابتدائية الثانية والستون بمكة المكرمة",
+    "site": "MAKKAH",
+    "neighbourhood": "الستين",
+    "ministry_id": "27582",
+    "geo": {
+      "latitude": "21.4097576",
+      "longitude": "39.7761298"
+    },
+    "workOrders": {
+      "WO-202611-02749": {
+        "template": "FMMA_FS",
+        "template_name_ar": "قائمة تفتيش المشرف الميداني (FMMA)",
+        "template_name_en": "FMMA Field Supervisor Checklist",
+        "status": "COMPLETED",
+        "assignment_month": "2026-11",
+        "inspection_cycle": 1,
+        "start_date": "2026-11-30T08:08:55.187Z",
+        "completion_date": "2026-11-30T08:56:29.101Z",
+        "total_work_time_min": 47,
+        "inspector_username": "b.farman",
+        "inspector_fullname": "Bushra Farman",
+        "risk_score": "0.004",
+        "overall_rating": null,
+        "overall_rating_remarks": null,
+        "performance_ratings": null,
+        "photos_by_area": {
+          "checklist": [
+            {
+              "filename": "WO-202611-02749_CLN.7.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CIV.3.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CIV.3.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CIV.2.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CIV.2.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.7.04_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.04_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.7.04_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.04_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.7.04_3.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.04_3.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.7.05_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.05_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.7.05_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.05_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CIV.3.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CIV.3.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.7.06_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.06_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.7.08_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.08_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.7.08_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.08_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.3.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.3.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.3.02_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.3.02_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.3.03_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.3.03_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.9.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.9.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.9.01_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.9.01_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.9.01_3.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.9.01_3.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.2.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.2.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.2.01_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.2.01_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.2.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.2.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CIV.1.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CIV.1.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CIV.1.01_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CIV.1.01_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.2.03_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.2.03_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.2.04_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.2.04_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.02_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.02_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.02_3.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.02_3.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.03_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.03_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.03_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.03_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.03_3.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.03_3.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.03_4.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.03_4.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.5.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.5.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.5.01_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.5.01_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.04_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.04_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.04_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.04_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.04_3.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.04_3.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.05_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.05_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.05_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.05_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.05_3.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.05_3.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.2.05_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.2.05_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.2.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.2.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.3.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.3.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.3.03_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.3.03_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.3.03_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.3.03_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.3.04_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.3.04_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.3.04_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.3.04_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.4.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.4.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.4.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.4.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.5.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.5.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.5.04_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.5.04_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.5.04_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.5.04_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CIV.1.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CIV.1.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CIV.1.02_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CIV.1.02_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CIV.2.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CIV.2.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CIV.2.02_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CIV.2.02_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CIV.2.03_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CIV.2.03_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.2.03_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.2.03_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.2.05_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.2.05_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.7.09_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.09_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.9.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.9.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.9.02_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.9.02_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.9.02_3.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.9.02_3.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.6.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.6.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.6.01_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.6.01_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.6.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.6.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.6.03_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.6.03_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.3.06_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.3.06_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.2.06_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.2.06_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.2.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.2.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.2.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.2.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.2.03_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.2.03_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.1.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.1.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.1.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.1.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.1.03_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.1.03_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.8.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.8.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.8.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.8.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HVAC.2.01_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HVAC.2.01_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HVAC.2.03_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HVAC.2.03_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HVAC.2.03_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HVAC.2.03_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HVAC.2.04_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HVAC.2.04_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HVAC.2.04_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HVAC.2.04_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HVAC.2.04_3.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HVAC.2.04_3.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HVAC.2.05_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HVAC.2.05_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HVAC.2.06_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HVAC.2.06_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HVAC.2.06_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HVAC.2.06_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HVAC.2.08_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HVAC.2.08_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.3.08_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.3.08_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.3.09_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.3.09_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_CLN.7.11_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_CLN.7.11_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.06_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.06_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.1.06_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.1.06_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_HSE.3.02_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_HSE.3.02_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.2.07_1.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.2.07_1.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            },
+            {
+              "filename": "WO-202611-02749_OM.2.07_2.jpg",
+              "url": "photos/SB903272/WO-202611-02749_WO-202611-02749_OM.2.07_2.avif",
+              "captured_at": "2026-11-30 11:56:29.220031+03"
+            }
+          ]
+        },
+        "sections": {},
+        "findingsMap": {}
+      }
+    }
+  },
+  "SB900593": {
+    "name": "الامام الترمذي المتوسطة",
+    "site": "JEDDAH",
+    "neighbourhood": "حي المنتزهات",
+    "ministry_id": "32475",
+    "geo": {
+      "latitude": "21.4519700",
+      "longitude": "39.2889739"
+    },
+    "workOrders": {
+      "WO-202611-01363": {
+        "template": "FMMA_FS",
+        "template_name_ar": "قائمة تفتيش المشرف الميداني (FMMA)",
+        "template_name_en": "FMMA Field Supervisor Checklist",
+        "status": "COMPLETED",
+        "assignment_month": "2026-11",
+        "inspection_cycle": 1,
+        "start_date": "2026-11-30T08:39:29.529Z",
+        "completion_date": "2026-11-30T09:48:41.639Z",
+        "total_work_time_min": 69,
+        "inspector_username": "o.jogdar",
+        "inspector_fullname": "Omar Jogdar",
+        "risk_score": "0.001",
+        "overall_rating": null,
+        "overall_rating_remarks": null,
+        "performance_ratings": null,
+        "photos_by_area": {
+          "checklist": [
+            {
+              "filename": "WO-202611-01363_CLN.7.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.3.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.3.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.2.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.2.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.02_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.02_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.04_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.04_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.05_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.05_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.3.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.3.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.06_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.06_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.07_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.07_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.4.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.4.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.08_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.08_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.08_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.08_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.3.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.3.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.3.02_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.3.02_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.3.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.3.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.9.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.9.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.2.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.2.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.2.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.2.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.1.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.1.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.3.04_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.3.04_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.2.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.2.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.2.04_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.2.04_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.1.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.1.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.1.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.1.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.1.02_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.1.02_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.1.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.1.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.5.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.5.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.5.01_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.5.01_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.1.04_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.1.04_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.1.05_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.1.05_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.2.05_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.2.05_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.2.05_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.2.05_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.2.05_3.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.2.05_3.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.3.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.3.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.3.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.3.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.3.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.3.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.3.04_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.3.04_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.4.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.4.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.4.01_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.4.01_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.4.01_3.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.4.01_3.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.4.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.4.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.5.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.5.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.5.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.5.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.5.04_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.5.04_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.5.05_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.5.05_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.1.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.1.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.1.02_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.1.02_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.1.02_3.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.1.02_3.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.1.02_4.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.1.02_4.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.2.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.2.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.2.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.2.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.04_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.04_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.05_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.05_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.5.06_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.5.06_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.5.06_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.5.06_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.3.05_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.3.05_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.09_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.09_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.4.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.4.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.9.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.9.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.9.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.9.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.6.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.6.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.6.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.6.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.6.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.6.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.3.06_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.3.06_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.3.07_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.3.07_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.06_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.06_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.06_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.06_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.2.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.2.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.2.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.2.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.2.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.2.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.2.03_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.2.03_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.1.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.1.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.1.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.1.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.1.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.1.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.8.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.8.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.8.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.8.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.8.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.8.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.8.04_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.8.04_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HVAC.2.01_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HVAC.2.01_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HVAC.2.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HVAC.2.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HVAC.2.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HVAC.2.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HVAC.2.04_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HVAC.2.04_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HVAC.2.04_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HVAC.2.04_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HVAC.2.05_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HVAC.2.05_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HVAC.2.06_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HVAC.2.06_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HVAC.2.08_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HVAC.2.08_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HVAC.2.08_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HVAC.2.08_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HVAC.2.09_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HVAC.2.09_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CIV.1.03_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CIV.1.03_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.3.08_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.3.08_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.3.08_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.3.08_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.10_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.10_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.10_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.10_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.3.09_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.3.09_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.11_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.11_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.11_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.11_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.11_3.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.11_3.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_CLN.7.11_4.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_CLN.7.11_4.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.1.06_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.1.06_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.1.06_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.1.06_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_HSE.3.02_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_HSE.3.02_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.07_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.07_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.07_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.07_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.08_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.08_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.09_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.09_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.09_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.09_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.10_1.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.10_1.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            },
+            {
+              "filename": "WO-202611-01363_OM.2.10_2.jpg",
+              "url": "photos/SB900593/WO-202611-01363_WO-202611-01363_OM.2.10_2.avif",
+              "captured_at": "2026-11-30 12:48:41.883143+03"
+            }
+          ]
+        },
+        "sections": {},
+        "findingsMap": {}
+      }
+    }
   }
 }
