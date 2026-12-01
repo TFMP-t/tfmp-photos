@@ -72,6 +72,14 @@ function computeStartDate() {
 }
 const START_DATE = process.env.START_DATE || computeStartDate();
 const START_MONTH = START_DATE.slice(0, 7);
+// سدّ نقص صور المدارس: ندوّر للخلف حتى هذا العدد من الشهور قبل بداية النافذة (يمكن تغييره بـ FILL_MONTHS، و0 يعطّل الميزة)
+const FILL_MONTHS = process.env.FILL_MONTHS !== undefined && process.env.FILL_MONTHS !== '' ? Math.max(0, parseInt(process.env.FILL_MONTHS, 10) || 0) : 6;
+const FILL_START_MONTH = (() => {
+  if (!FILL_MONTHS) return START_MONTH;
+  let [y, m] = START_MONTH.split('-').map(Number);
+  m -= FILL_MONTHS; while (m < 1) { m += 12; y--; }
+  return `${y}-${String(m).padStart(2, '0')}`;
+})();
 let evictedRelPaths = [];
 // حد أقصى لحجم مجلد docs (GitHub Pages لا ينشر موقعًا أكبر من 1 جيجا تقريبًا، ويفشل deploy عندها)
 const MAX_DOCS_BYTES = 850 * 1024 * 1024;
@@ -449,7 +457,7 @@ function currentMonth() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 }
 
-async function processWorkOrder(item) {
+async function processWorkOrder(item, opts = {}) {
   const woNumber = item.work_order_number;
   { const pv = processed[woNumber]; if (pv && !/^fail[12]$/.test(String(pv))) return; } // حماية إضافية من المعالجة المزدوجة
   const code = item.location_code || item.primary_school_name;
@@ -593,6 +601,7 @@ async function processWorkOrder(item) {
   }
 
   schools[code].workOrders[woNumber] = {
+    fill: opts.fill ? true : undefined, // فحص قديم أُضيف فقط ليكون للمدرسة صور (خارج النافذة)
     template: item.work_order_template || null,
     template_name_ar: item.template_name_ar || null,
     template_name_en: item.template_name_en || null,
@@ -625,6 +634,7 @@ async function runSync(scope) {
 
   // المرحلة 1: نجمع قائمة أوامر الشغل المؤهَّلة كلها (طلبات قائمة خفيفة، بلا صور)
   const eligible = [];
+  const olderPool = [];
   let page = 1;
   outer: while (true) {
     const url = `${REAL_LIST_URL}?page=${page}&limit=${limit}&order_by=assignment_month&order_dir=desc`;
@@ -632,11 +642,15 @@ async function runSync(scope) {
     const items = listRes.data || [];
     if (items.length === 0) break;
     for (const item of items) {
-      if (item.assignment_month && item.assignment_month < START_MONTH) break outer;
+      if (item.assignment_month && item.assignment_month < FILL_START_MONTH) break outer;
       if (item.status !== 'COMPLETED') continue;
       // الحد الأدنى بالتاريخ الدقيق (اليوم)
       const done = (item.completion_date || '').slice(0, 10);
-      if (done && done < START_DATE) continue;
+      if ((item.assignment_month && item.assignment_month < START_MONTH) || (done && done < START_DATE)) {
+        // خارج النافذة: لا نعالجه ضمن السحب الأساسي، لكن نحفظه كمرشّح لسدّ نقص صور المدارس (المرحلة 3)
+        { const pv = processed[item.work_order_number]; if (!(pv && !/^fail[12]$/.test(String(pv)))) olderPool.push(item); }
+        continue;
+      }
       // أي نوع فحص مقبول (IN و FMA_IN وغيرهما) — والعرض يقتصر على ما فيه صور فقط
       { const pv = processed[item.work_order_number]; if (pv && !/^fail[12]$/.test(String(pv))) continue; }
       eligible.push(item);
@@ -680,7 +694,7 @@ async function runSync(scope) {
     JSON.stringify(Object.keys(tplAgg).sort((x, y) => tplAvg(y) - tplAvg(x)).map(t => `${t}: ${tplAvg(t).toFixed(1)} (${tplAgg[t].n})`)));
 
   // المرحلة 2: المعالجة حسب الأولوية
-  let idx = 0, consecutiveSkips = 0;
+  let idx = 0, consecutiveSkips = 0, spaceFull = false, diskLow = false;
   while (idx < eligible.length) {
     const batch = [];
     while (idx < eligible.length && batch.length < CONCURRENCY) {
@@ -690,7 +704,7 @@ async function runSync(scope) {
         const cutoff = batch0CompletionDate(item);
         while (docsBytes > MAX_DOCS_BYTES * 0.97 && oldestStored() && oldestStored().key < cutoff) evictOldest();
         if (docsBytes > MAX_DOCS_BYTES) {
-          idx++; consecutiveSkips++;
+          idx++; consecutiveSkips++; spaceFull = true;
           if (consecutiveSkips >= 150) { idx = eligible.length; console.log('ℹ المساحة ممتلئة ولا يوجد ما هو أحق بها - يتوقف السحب، ويُرفع ما تم حتى الآن'); }
           continue;
         }
@@ -701,6 +715,7 @@ async function runSync(scope) {
     if (!batch.length) continue;
     if (!hasEnoughDiskSpace()) {
       console.error('⚠ مساحة القرص أوشكت على النفاد - يتوقف السحب، ويُحفظ ويُرفع ما تم حتى الآن');
+      diskLow = true;
       break;
     }
     await Promise.all(batch.map(async (item) => {
@@ -730,14 +745,70 @@ async function runSync(scope) {
     }
     await sleep(DELAY_MS);
   }
+
+  // المرحلة 3: لكل مدرسة بلا أي صور، نبحث عن أقرب فحص لها (الأحدث) فيه صور، حتى لو أقدم من النافذة.
+  // لا تعمل إلا لو بقيت مساحة، ولا تحذف أي شيء من أجلها؛ وتُحذف هذه الفحوص تلقائيًا أولًا عند ضيق المساحة.
+  try {
+    if (FILL_MONTHS && !spaceFull && !diskLow) await fillMissingSchools(olderPool, scoreOf);
+  } catch (e) { console.error('⚠ تعذّر سدّ نقص صور المدارس:', e.message); }
   pushProgress();
 }
 
+async function fillMissingSchools(olderPool, scoreOf) {
+  // أولًا: فحص قديم (fill) لمدرسة صار لها صور داخل النافذة لم يعد له لزوم
+  for (const [code, sc] of Object.entries(schools)) {
+    const wos = Object.entries(sc.workOrders || {});
+    if (wos.some(([, d]) => !d.fill) && wos.some(([, d]) => d.fill)) {
+      wos.filter(([, d]) => d.fill).forEach(([wo]) => evictWorkOrder(code, wo));
+    }
+  }
+  const FILL_LIMIT = MAX_DOCS_BYTES * 0.9;
+  const byCode = {};
+  const seen = new Set();
+  for (const it of olderPool) {
+    const code = it.location_code || it.primary_school_name;
+    if (!code || schools[code] || seen.has(it.work_order_number)) continue;
+    seen.add(it.work_order_number);
+    (byCode[code] = byCode[code] || []).push(it);
+  }
+  const codes = Object.keys(byCode);
+  if (!codes.length) { console.log('ℹ كل المدارس المعروفة لها صور — لا حاجة لسدّ النقص'); return; }
+  console.log(`ℹ مدارس بلا صور في النافذة ولها فحوص أقدم: ${codes.length} — جارٍ البحث عن أقرب فحص فيه صور`);
+  // داخل المدرسة: الأعلى مؤشرًا للصور أولًا (الأنواع الصفرية آخرًا)، ثم الأحدث
+  codes.forEach(c => byCode[c].sort((a, b) => {
+    const sa = scoreOf(a) > 0 ? 1 : 0, sb = scoreOf(b) > 0 ? 1 : 0;
+    if (sa !== sb) return sb - sa;
+    return (b.completion_date || '').localeCompare(a.completion_date || '');
+  }));
+  let filled = 0, tried = 0, ci = 0;
+  while (ci < codes.length) {
+    if (docsBytes > FILL_LIMIT) { console.log('ℹ المساحة وصلت 90% — يتوقف سدّ النقص'); break; }
+    if (!hasEnoughDiskSpace()) break;
+    const group = codes.slice(ci, ci + CONCURRENCY); ci += group.length;
+    await Promise.all(group.map(async code => {
+      for (const item of byCode[code].slice(0, 3)) {
+        tried++;
+        try {
+          await processWorkOrder(item, { fill: true });
+          if (schools[code]) { filled++; console.log(`✔ [سدّ نقص] ${item.work_order_number} [${item.work_order_template}] ${(item.completion_date || '').slice(0, 10)}`); return; }
+        } catch (err) {
+          console.error(`❌ فشل ${item.work_order_number}:`, err.message);
+        }
+      }
+    }));
+    saveJson(PROCESSED_FILE, processed);
+    saveJson(SCHOOLS_FILE, schools);
+    await sleep(DELAY_MS);
+  }
+  console.log(`ℹ سدّ النقص: وُجدت صور لـ ${filled} مدرسة (محاولات: ${tried})`);
+}
+
 // يحذف أقدم أمر شغل مخزَّن (بياناته وصوره) لإفساح المساحة. يرجع تاريخ إنجازه، أو null إن لم يوجد شيء
-function oldestStored() {
+function oldestStored(skipFill) {
   let best = null;
   for (const [code, school] of Object.entries(schools)) {
     for (const [wo, d] of Object.entries(school.workOrders || {})) {
+      if (skipFill && d.fill) continue;
       const key = d.completion_date || '';
       if (!best || key < best.key) best = { code, wo, key };
     }
@@ -747,6 +818,10 @@ function oldestStored() {
 function evictOldest() {
   const o = oldestStored();
   if (!o) return false;
+  return evictWorkOrder(o.code, o.wo, o.key);
+}
+function evictWorkOrder(code, woNum, key) {
+  const o = { code, wo: woNum, key: key || ((schools[code] && schools[code].workOrders[woNum] && schools[code].workOrders[woNum].completion_date) || '') };
   const school = schools[o.code];
   const data = school.workOrders[o.wo];
   Object.values(data.photos_by_area || {}).forEach(list => list.forEach(p => {
@@ -1443,7 +1518,7 @@ async function main() {
     await loginAndGetToken();
     // حذف كل ما هو أقدم من بداية النافذة (النافذة تتحرك مع الشهور)
     let o;
-    while ((o = oldestStored()) && o.key && o.key.slice(0, 10) < START_DATE) evictOldest();
+    while ((o = oldestStored(true)) && o.key && o.key.slice(0, 10) < START_DATE) evictWorkOrder(o.code, o.wo, o.key);
     // لو المساحة متجاوزة الحد أصلًا (مثلًا بعد تشغيل سابق ضخم)، نحذف الأقدم حتى نعود تحت الحد،
     // حتى لا يفشل نشر GitHub Pages
     removeOrphanPhotos();
