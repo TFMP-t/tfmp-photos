@@ -59,7 +59,10 @@ function hasEnoughDiskSpace() {
 
 // أول شهر يُسحب منه (بصيغة YYYY-MM). يمكن تغييره من متغير بيئة START_MONTH دون تعديل الكود.
 // لو ظهرت مشكلة مساحة: اجعله شهرين أو شهرًا واحدًا فقط (مثلًا 2026-12)
+// أقدم شهر مسموح بالرجوع إليه (حد أدنى فقط). السحب يبدأ من الأحدث ويرجع لورا قدر ما تسمح المساحة،
+// وعند امتلاء المساحة يُحذف الأقدم تلقائيًا ليحل مكانه الأحدث (نافذة متحركة حسب المساحة لا حسب عدد الشهور)
 const START_MONTH = process.env.START_MONTH || '2026-11';
+let evictedRelPaths = [];
 // حد أقصى لحجم مجلد docs (GitHub Pages لا ينشر موقعًا أكبر من 1 جيجا تقريبًا، ويفشل deploy عندها)
 const MAX_DOCS_BYTES = 850 * 1024 * 1024;
 let docsBytes = 0;
@@ -171,6 +174,11 @@ function pushProgress() {
       execFileSync('git', ['add', '--', ...chunk], { cwd: __dirname });
     }
 
+    // تسجيل الحذف (الصور المحذوفة لإفساح المساحة)
+    for (let i = 0; i < evictedRelPaths.length; i += 300) {
+      execFileSync('git', ['add', '-A', '--', ...evictedRelPaths.slice(i, i + 300)], { cwd: __dirname });
+    }
+
     // إذا لم يوجد أي تغيير فعلي (مثلًا لا صور جديدة بعد)، لا يُنشأ commit فارغ —
     // لكن يُحاول الرفع (push) دائمًا حتى لو لم يوجد شيء جديد الآن، لأنه قد يكون
     // هناك commit سابق تم إنشاؤه لكن فشل رفعه في المرة الماضية (مثلاً بسبب انقطاع
@@ -212,7 +220,7 @@ function pushProgress() {
     }
     // تُفرَّغ القائمة فقط بعد التأكد من أن هذه الصور قد تم فعليًا عمل commit+push لها بنجاح،
     // حتى إذا فشل الرفع، تحاول الدفعة التالية إضافتها مجددًا بدلًا من أن تُفقد
-    if (pushed) newPhotoRelPaths = [];
+    if (pushed) { newPhotoRelPaths = []; evictedRelPaths = []; }
   } catch (e) {
     // لا يوقف هذا عملية السحب — إذا فشل الرفع التدريجي مرة، سيُعاد المحاولة في الدفعة التالية
     // أو في النهاية ضمن خطوة "حفظ ورفع النتيجة" في ملف الـ workflow
@@ -327,6 +335,7 @@ async function downloadFile(url, savePath, attempt = 1) {
 }
 
 const diagLogged = {};
+function batch0CompletionDate(item) { return (item && item.completion_date) || ''; }
 
 function currentMonth() {
   const d = new Date();
@@ -487,9 +496,18 @@ async function runSync(scope) {
     for (let i = 0; i < toProcess.length; i += CONCURRENCY) {
       // نتأكد من وجود مساحة كافية على القرص قبل كل دفعة صور جديدة
       if (docsBytes > MAX_DOCS_BYTES) {
-        console.error('⚠ بلغ حجم docs الحد الآمن لـ GitHub Pages - يتوقف السحب ويُرفع ما تم حتى الآن');
-        stop = true;
-        break;
+        // المساحة امتلأت: لو الأقدم المخزَّن أقدم من الأمر الجاري، نحذفه ونكمل (الأحدث أهم).
+        // وإلا فقد وصلنا لأبعد نقطة تسمح بها المساحة، فنتوقف.
+        const cutoff = batch0CompletionDate(toProcess[i]);
+        const o = oldestStored();
+        if (o && cutoff && o.key < cutoff) {
+          while (docsBytes > MAX_DOCS_BYTES * 0.97 && oldestStored() && oldestStored().key < cutoff) evictOldest();
+        }
+        if (docsBytes > MAX_DOCS_BYTES) {
+          console.log('ℹ وصل السحب لأبعد نقطة تسمح بها المساحة - يتوقف هنا، ويُرفع ما تم حتى الآن');
+          stop = true;
+          break;
+        }
       }
       if (!hasEnoughDiskSpace()) {
         console.error('⚠ مساحة القرص أوشكت على النفاد - يتوقف السحب عن أي بيانات جديدة، ويُحفظ ويُرفع ما تم سحبه حتى الآن');
@@ -530,6 +548,37 @@ async function runSync(scope) {
   }
   // رفعة أخيرة تضمن رفع آخر دفعة (التي قد تكون مرّ عليها أقل من 60 ثانية منذ سابقتها)
   pushProgress();
+}
+
+// يحذف أقدم أمر شغل مخزَّن (بياناته وصوره) لإفساح المساحة. يرجع تاريخ إنجازه، أو null إن لم يوجد شيء
+function oldestStored() {
+  let best = null;
+  for (const [code, school] of Object.entries(schools)) {
+    for (const [wo, d] of Object.entries(school.workOrders || {})) {
+      const key = d.completion_date || '';
+      if (!best || key < best.key) best = { code, wo, key };
+    }
+  }
+  return best;
+}
+function evictOldest() {
+  const o = oldestStored();
+  if (!o) return false;
+  const school = schools[o.code];
+  const data = school.workOrders[o.wo];
+  Object.values(data.photos_by_area || {}).forEach(list => list.forEach(p => {
+    const full = path.join(DOCS_DIR, p.url);
+    try {
+      const sz = fs.statSync(full).size;
+      fs.rmSync(full, { force: true });
+      docsBytes -= sz;
+      evictedRelPaths.push(path.join('docs', p.url));
+    } catch (e) {}
+  }));
+  delete school.workOrders[o.wo];
+  if (Object.keys(school.workOrders).length === 0) delete schools[o.code];
+  console.log(`🧹 حُذف الأقدم لإفساح المساحة: ${o.wo} (${o.key.slice(0, 10)})`);
+  return true;
 }
 
 function copyDir(src, dest) {
