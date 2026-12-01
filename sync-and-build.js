@@ -73,7 +73,7 @@ function computeStartDate() {
 const START_DATE = process.env.START_DATE || computeStartDate();
 const START_MONTH = START_DATE.slice(0, 7);
 // سدّ نقص صور المدارس: ندوّر للخلف حتى هذا العدد من الشهور قبل بداية النافذة (يمكن تغييره بـ FILL_MONTHS، و0 يعطّل الميزة)
-const FILL_MONTHS = process.env.FILL_MONTHS !== undefined && process.env.FILL_MONTHS !== '' ? Math.max(0, parseInt(process.env.FILL_MONTHS, 10) || 0) : 6;
+const FILL_MONTHS = process.env.FILL_MONTHS !== undefined && process.env.FILL_MONTHS !== '' ? Math.max(0, parseInt(process.env.FILL_MONTHS, 10) || 0) : 3;
 const FILL_START_MONTH = (() => {
   if (!FILL_MONTHS) return START_MONTH;
   let [y, m] = START_MONTH.split('-').map(Number);
@@ -669,6 +669,8 @@ async function runSync(scope) {
   // المرحلة 1: نجمع قائمة أوامر الشغل المؤهَّلة كلها (طلبات قائمة خفيفة، بلا صور)
   const eligible = [];
   const olderPool = [];
+  const allCodes = new Set(); // كل مدارس القائمة (للتأكد أن لكل مدرسة صورًا)
+  let olderResumePage = 0;
   let page = 1;
   outer: while (true) {
     const url = `${REAL_LIST_URL}?page=${page}&limit=${limit}&order_by=assignment_month&order_dir=desc`;
@@ -676,7 +678,8 @@ async function runSync(scope) {
     const items = listRes.data || [];
     if (items.length === 0) break;
     for (const item of items) {
-      if (item.assignment_month && item.assignment_month < FILL_START_MONTH) break outer;
+      if (item.assignment_month && item.assignment_month < START_MONTH) { olderResumePage = page; break outer; }
+      { const c0 = item.location_code || item.primary_school_name; if (c0) allCodes.add(c0); }
       if (item.status !== 'COMPLETED') continue;
       // الحد الأدنى بالتاريخ الدقيق (اليوم)
       const done = (item.completion_date || '').slice(0, 10);
@@ -800,12 +803,12 @@ async function runSync(scope) {
   // المرحلة 3: لكل مدرسة بلا أي صور، نبحث عن أقرب فحص لها (الأحدث) فيه صور، حتى لو أقدم من النافذة.
   // لا تعمل إلا لو بقيت مساحة، ولا تحذف أي شيء من أجلها؛ وتُحذف هذه الفحوص تلقائيًا أولًا عند ضيق المساحة.
   try {
-    if (FILL_MONTHS && !spaceFull && !diskLow) await fillMissingSchools(olderPool, scoreOf);
+    if (FILL_MONTHS && !spaceFull && !diskLow) await fillMissingSchools(olderPool, scoreOf, allCodes, olderResumePage, limit);
   } catch (e) { console.error('⚠ تعذّر سدّ نقص صور المدارس:', e.message); }
   pushProgress();
 }
 
-async function fillMissingSchools(olderPool, scoreOf) {
+async function fillMissingSchools(olderPool, scoreOf, allCodes, resumePage, limit) {
   // أولًا: فحص قديم (fill) لمدرسة صار لها صور داخل النافذة لم يعد له لزوم
   for (const [code, sc] of Object.entries(schools)) {
     const wos = Object.entries(sc.workOrders || {});
@@ -814,6 +817,46 @@ async function fillMissingSchools(olderPool, scoreOf) {
     }
   }
   const FILL_LIMIT = MAX_DOCS_BYTES * 0.9;
+  // المدارس التي ما زال ينقصها صور
+  const missing = new Set([...allCodes].filter(c => !schools[c]));
+  if (!missing.size) { console.log('ℹ كل المدارس لها صور — لا حاجة لسدّ النقص'); return; }
+  console.log(`ℹ مدارس بلا أي صور حتى الآن: ${missing.size} — جارٍ البحث في الشهور الأقدم (حتى ${FILL_START_MONTH})`);
+  const have = {};
+  const addCand = it => {
+    const c = it.location_code || it.primary_school_name;
+    if (missing.has(c)) have[c] = (have[c] || 0) + 1;
+  };
+  olderPool.forEach(addCand);
+  // نكمل قراءة القائمة من حيث توقفنا (الأحدث أولًا) ونتوقف بمجرد أن يصير لكل مدرسة ناقصة مرشّحان على الأقل،
+  // أو عند الوصول لحد الرجوع للخلف، حتى لا نقرأ شهورًا كاملة بلا داعٍ (قراءة القائمة بطيئة)
+  if (resumePage > 0) {
+    let pg = resumePage, listed = 0; const t0 = Date.now();
+    older: while (true) {
+      const url = `${REAL_LIST_URL}?page=${pg}&limit=${limit}&order_by=assignment_month&order_dir=desc`;
+      let listRes;
+      try { listRes = await apiGet(url); } catch (e) { console.error('⚠ تعذّرت قراءة صفحة قديمة:', e.message); break; }
+      const items = listRes.data || [];
+      if (!items.length) break;
+      for (const it of items) {
+        if (it.assignment_month && it.assignment_month < START_MONTH) {
+          if (it.assignment_month < FILL_START_MONTH) break older;
+          if (it.status !== 'COMPLETED') continue;
+          const c = it.location_code || it.primary_school_name;
+          if (!missing.has(c)) continue;
+          const pv = processed[it.work_order_number];
+          if (pv && !/^fail[12]$/.test(String(pv))) continue;
+          olderPool.push(it); addCand(it);
+        }
+      }
+      listed += items.length;
+      if ([...missing].every(c => (have[c] || 0) >= 2)) break;
+      if (items.length < limit) break;
+      if (Date.now() - t0 > 20 * 60 * 1000) { console.log('ℹ انتهت مهلة القراءة الخلفية (20 دقيقة)'); break; }
+      pg++;
+      await sleep(DELAY_MS);
+    }
+    console.log(`ℹ قُرئ ${listed} أمر قديم، ومرشّحون لـ ${Object.keys(have).length} من ${missing.size} مدرسة ناقصة`);
+  }
   const byCode = {};
   const seen = new Set();
   for (const it of olderPool) {
