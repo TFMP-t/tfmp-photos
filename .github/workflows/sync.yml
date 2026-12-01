@@ -7,6 +7,15 @@ on:
     - cron: '0 3 * * 0-4'
   # يتيح هذا زر "Run workflow" للتشغيل اليدوي فورًا دون انتظار الموعد المجدوَل
   workflow_dispatch:
+    inputs:
+      reset:
+        description: 'تصفير كامل: يمسح كل الصور والبيانات القديمة ويبدأ من الصفر (اتركه false في التشغيل العادي)'
+        type: boolean
+        default: false
+      start_date:
+        description: 'اختياري: أقدم يوم يُسحب (YYYY-MM-DD). اتركه فارغًا ليأخذ الشهر الماضي كاملًا + الشهر الحالي'
+        type: string
+        required: false
 
 permissions:
   contents: write
@@ -43,6 +52,8 @@ jobs:
         env:
           TFMP_USERNAME: ${{ secrets.TFMP_USERNAME }}
           TFMP_PASSWORD: ${{ secrets.TFMP_PASSWORD }}
+          RESET_ALL: ${{ github.event.inputs.reset }}
+          START_DATE: ${{ github.event.inputs.start_date }}
         run: node sync-and-build.js
 
       - name: حفظ ورفع النتيجة
