@@ -82,7 +82,7 @@ const FILL_START_MONTH = (() => {
 })();
 let evictedRelPaths = [];
 // حد أقصى لحجم مجلد docs (GitHub Pages لا ينشر موقعًا أكبر من 1 جيجا تقريبًا، ويفشل deploy عندها)
-const MAX_DOCS_BYTES = 850 * 1024 * 1024;
+const MAX_DOCS_BYTES = 900 * 1024 * 1024; // حد صفحات GitHub Pages ≈ 1GB للموقع كله؛ نترك هامشًا للحساب التقريبي
 let docsBytes = 0;
 function dirSizeBytes(dir) {
   try { return parseInt(execSync(`du -sb "${dir}"`, { encoding: 'utf8' }).split(/\s+/)[0], 10) || 0; }
@@ -352,8 +352,22 @@ async function apiGet(url, attempt = 1, loginRetries = 0) {
 
 // الحد الأقصى لعرض الصورة بعد الضغط — كافٍ تمامًا للعرض في المتصفح
 // (الصور الأصلية من الهاتف المحمول عادة ما تكون أكبر بكثير من اللازم للعرض على الشاشة)
-const MAX_IMAGE_WIDTH = 1024;
-const JPEG_QUALITY = 68;
+const MAX_IMAGE_WIDTH = 900;
+const JPEG_QUALITY = 62;
+// الصيغة الأساسية AVIF: أصغر بحوالي 2-3 أضعاف من JPEG بنفس الوضوح تقريبًا، وتدعمها كل المتصفحات الحديثة.
+// لو لم تتوفر في بيئة التشغيل يُحوَّل تلقائيًا إلى WebP ثم JPEG.
+const AVIF_QUALITY = 40;
+const WEBP_QUALITY = 55;
+let IMG_FORMAT = 'avif';
+async function detectImageFormat() {
+  const sharpLib = require('sharp');
+  const tiny = await sharpLib({ create: { width: 16, height: 16, channels: 3, background: { r: 120, g: 120, b: 120 } } }).png().toBuffer();
+  for (const fmt of ['avif', 'webp']) {
+    try { await sharpLib(tiny)[fmt]({ quality: 50 }).toBuffer(); IMG_FORMAT = fmt; return; } catch (e) {}
+  }
+  IMG_FORMAT = 'jpeg';
+}
+const IMG_EXT = () => (IMG_FORMAT === 'jpeg' ? 'jpg' : IMG_FORMAT);
 
 async function downloadFile(url, savePath, attempt = 1) {
   try {
@@ -366,11 +380,13 @@ async function downloadFile(url, savePath, attempt = 1) {
     // تُحفظ جميع الملفات بامتداد ‎.jpg‎ موحّد، فإذا فشل الضغط (أي تعذّر تحويل
     // الملف إلى JPEG فعلي) يُعتبر التنزيل فاشلًا بدلًا من حفظ ملف باسم ‎.jpg‎
     // بمحتوى ليس JPEG فعليًا (وهو ما قد يسبب مشكلات في العرض في بعض المتصفحات)
-    const compressed = await sharp(buffer)
+    let pipeline = sharp(buffer)
       .rotate() // يحافظ على الاتجاه الصحيح وفق بيانات EXIF قبل حذفها
-      .resize({ width: MAX_IMAGE_WIDTH, withoutEnlargement: true })
-      .jpeg({ quality: JPEG_QUALITY, mozjpeg: true })
-      .toBuffer();
+      .resize({ width: MAX_IMAGE_WIDTH, withoutEnlargement: true });
+    if (IMG_FORMAT === 'avif') pipeline = pipeline.avif({ quality: AVIF_QUALITY, effort: 3 });
+    else if (IMG_FORMAT === 'webp') pipeline = pipeline.webp({ quality: WEBP_QUALITY, effort: 4 });
+    else pipeline = pipeline.jpeg({ quality: JPEG_QUALITY, mozjpeg: true });
+    const compressed = await pipeline.toBuffer();
     fs.mkdirSync(path.dirname(savePath), { recursive: true });
     fs.writeFileSync(savePath, compressed);
     docsBytes += compressed.length;
@@ -390,6 +406,21 @@ let diagCount = 0;
 // إحصاءات للملخص النهائي (كم أمر شغل فيه صور وكم بلا صور، حسب نوع الفحص)
 const photoStats = { withPhotos: {}, noPhotos: {}, deepScan: {} };
 
+// تعليق بسيط على الصورة: أول حقل نصي قصير اسمه comment/note/remark/caption/description...
+function extractComment(node) {
+  if (!node || typeof node !== 'object') return '';
+  for (const [k, v] of Object.entries(node)) {
+    if (!/comment|note|remark|caption|description|label|ملاحظ|تعليق/i.test(k)) continue;
+    let t = v;
+    if (t && typeof t === 'object' && !Array.isArray(t)) t = t.text || t.comment || t.value || t.ar || t.en || '';
+    if (typeof t !== 'string') continue;
+    t = t.replace(/\s+/g, ' ').trim();
+    if (t && !/^https?:/.test(t) && t.length <= 400) return t.length > 200 ? t.slice(0, 197) + '...' : t;
+  }
+  return '';
+}
+const photoFieldsLogged = {};
+
 // يبحث في أي هيكل JSON عن كائنات فيها signed_url (رابط صورة) ويرجعها بصيغة موحدة
 function deepFindPhotos(node, ctx = {}, out = [], seen = new Set(), depth = 0) {
   if (!node || typeof node !== 'object' || depth > 8) return out;
@@ -402,6 +433,7 @@ function deepFindPhotos(node, ctx = {}, out = [], seen = new Set(), depth = 0) {
       signed_url: url,
       filename: node.filename || node.file_name || null,
       captured_at: node.captured_at || node.created_at || null,
+      comment: extractComment(node),
       area: area || null
     });
   }
@@ -529,15 +561,17 @@ async function processWorkOrder(item, opts = {}) {
       // بغض النظر عن امتداد الملف الأصلي (png/jpeg/webp/إلخ)
       const fname = p.filename || `photo_${(p.signed_url || '').split('?')[0].split('/').pop() || Math.random().toString(36).slice(2)}`;
       p.filename = fname;
+      { const tk = item.work_order_template || '?'; if (!photoFieldsLogged[tk]) { photoFieldsLogged[tk] = 1; console.log(`ℹ [${tk}] حقول الصورة: ${Object.keys(p).join(', ')}`); } }
       const baseName = fname.replace(/\.[a-zA-Z0-9]+$/, '');
-      const localRelPath = `${code}/${woNumber}_${baseName}.jpg`;
+      const localRelPath = `${code}/${woNumber}_${baseName}.${IMG_EXT()}`;
       const localFullPath = path.join(PHOTOS_DIR, localRelPath);
       localPhotosByArea[areaCode].push({
         filename: p.filename,
         // مسار نسبي (بدون شرطة مائلة في البداية) حتى يعمل الموقع بشكل صحيح
         // سواء استُضيف على جذر النطاق أو داخل مسار فرعي لصفحات GitHub Pages
         url: `photos/${localRelPath}`,
-        captured_at: p.captured_at
+        captured_at: p.captured_at,
+        comment: (p.comment !== undefined ? p.comment : extractComment(p)) || undefined
       });
       if (!fs.existsSync(localFullPath)) {
         downloadTasks.push({ url: p.signed_url, savePath: localFullPath, relPath: localRelPath });
@@ -684,11 +718,25 @@ async function runSync(scope) {
     a.sum += scoreOf(it); a.n++;
   });
   const tplAvg = t => tplAgg[t] ? tplAgg[t].sum / tplAgg[t].n : 0;
-  eligible.sort((x, y) => {
+  const baseCmp = (x, y) => {
     const tx = x.work_order_template || '?', ty = y.work_order_template || '?';
     if (tx !== ty) return tplAvg(ty) - tplAvg(tx);
     return (y.completion_date || '').localeCompare(x.completion_date || '');
-  });
+  };
+  eligible.sort(baseCmp);
+  // توزيع عادل على المدارس: الفحص الأول لكل مدرسة (الأفضل بالأولوية) يُسحب قبل أي فحص ثانٍ لأي مدرسة، وهكذا.
+  // بدون هذا كانت المساحة كلها تذهب لعدد قليل من المدارس (كل واحدة بعدة فحوص ثقيلة).
+  {
+    const seenPerSchool = {};
+    eligible.forEach(it => {
+      const c = it.location_code || it.primary_school_name;
+      const stored = (schools[c] && Object.values(schools[c].workOrders || {}).filter(d => !d.fill).length) || 0;
+      it.__rank = stored + (seenPerSchool[c] = (seenPerSchool[c] || 0) + 1) - 1;
+    });
+    const origIdx = new Map(eligible.map((it, i) => [it, i]));
+    eligible.sort((x, y) => (x.__rank - y.__rank) || (origIdx.get(x) - origIdx.get(y)));
+    console.log(`ℹ عدد المدارس في القائمة: ${Object.keys(seenPerSchool).length} — الفحص الأول لكل مدرسة يُسحب أولًا`);
+  }
   console.log(`ℹ عدد أوامر الشغل المنجَزة الجديدة المطلوب فحصها: ${eligible.length}`);
   console.log('ℹ ترتيب أولوية الأنواع (متوسط captures لكل أمر):',
     JSON.stringify(Object.keys(tplAgg).sort((x, y) => tplAvg(y) - tplAvg(x)).map(t => `${t}: ${tplAvg(t).toFixed(1)} (${tplAgg[t].n})`)));
@@ -701,8 +749,11 @@ async function runSync(scope) {
       const item = eligible[idx];
       if (docsBytes > MAX_DOCS_BYTES) {
         // المساحة ممتلئة: نحذف أقدم المخزَّن إن كان أقدم من هذا الأمر، وإلا نتخطى هذا الأمر
-        const cutoff = batch0CompletionDate(item);
-        while (docsBytes > MAX_DOCS_BYTES * 0.97 && oldestStored() && oldestStored().key < cutoff) evictOldest();
+        // لا نحذف أبدًا آخر فحص لمدرسة (حتى تبقى لها صور)؛ نحذف من المدارس التي لها أكثر من فحص فقط.
+        // الفحص الأول لمدرسة جديدة يمكنه أخذ مكان أقدم فحص إضافي؛ أما الفحوص الإضافية فلا تحذف شيئًا.
+        if ((item.__rank || 0) === 0) {
+          while (docsBytes > MAX_DOCS_BYTES * 0.97 && oldestStored(false, true)) { const ov = oldestStored(false, true); evictWorkOrder(ov.code, ov.wo, ov.key); }
+        }
         if (docsBytes > MAX_DOCS_BYTES) {
           idx++; consecutiveSkips++; spaceFull = true;
           if (consecutiveSkips >= 150) { idx = eligible.length; console.log('ℹ المساحة ممتلئة ولا يوجد ما هو أحق بها - يتوقف السحب، ويُرفع ما تم حتى الآن'); }
@@ -804,9 +855,10 @@ async function fillMissingSchools(olderPool, scoreOf) {
 }
 
 // يحذف أقدم أمر شغل مخزَّن (بياناته وصوره) لإفساح المساحة. يرجع تاريخ إنجازه، أو null إن لم يوجد شيء
-function oldestStored(skipFill) {
+function oldestStored(skipFill, multiOnly) {
   let best = null;
   for (const [code, school] of Object.entries(schools)) {
+    if (multiOnly && Object.keys(school.workOrders || {}).length < 2) continue;
     for (const [wo, d] of Object.entries(school.workOrders || {})) {
       if (skipFill && d.fill) continue;
       const key = d.completion_date || '';
@@ -1029,7 +1081,12 @@ main{max-width:1320px;margin:22px auto 60px;padding:0 24px}
 .area-finding{font-size:.79rem;color:var(--fg);margin-bottom:8px;background:var(--warn-soft);border:1px solid #f2dfae;padding:8px 11px;border-radius:8px;line-height:1.55}
 .area-remarks{font-size:.78rem;color:var(--muted);margin-bottom:9px;white-space:pre-line;line-height:1.6}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
-.thumb{width:78px;height:78px;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--surface-2);box-shadow:var(--shadow-sm);transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease)}
+.thumb-wrap{width:96px}
+.thumb-wrap .thumb{width:96px;height:96px}
+.thumb-note{font-size:.66rem;line-height:1.35;color:var(--muted);margin-top:3px;text-align:center;word-break:break-word}
+.thumb-badge{position:absolute;top:2px;left:2px;font-size:.7rem;background:rgba(0,0,0,.45);border-radius:6px;padding:0 3px}
+.lightbox-caption{white-space:pre-line}
+.thumb{position:relative;width:78px;height:78px;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--surface-2);box-shadow:var(--shadow-sm);transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease)}
 .thumb:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px);border-color:var(--teal)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s var(--ease)}
 .thumb:hover img{transform:scale(1.12)}
@@ -1434,9 +1491,11 @@ function openModal(code){
             (info.overall_remarks ? '<div class="area-remarks">' + info.overall_remarks + '</div>' : '') +
             '<div class="thumbs">' +
               photos.map(p =>
-                '<div class="thumb" data-src="' + p.url + '" data-caption="' +
-                (areaLabel + (findingText ? ' — ' + findingText : '') + (p.captured_at ? ' — ' + fmtDate(p.captured_at) : '')).replace(/"/g,'&quot;') +
-                '"><img loading="lazy" src="' + p.url + '"></div>'
+                '<div class="thumb-wrap"><div class="thumb" data-src="' + p.url + '" data-caption="' +
+                (areaLabel + (findingText ? ' — ' + findingText : '') + (p.captured_at ? ' — ' + fmtDate(p.captured_at) : '')).replace(/"/g,'&quot;') + '" data-comment="' +
+                (p.comment || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;') +
+                '"><img loading="lazy" src="' + p.url + '">' + (p.comment ? '<span class="thumb-badge">💬</span>' : '') + '</div>' +
+                (p.comment ? '<div class="thumb-note">' + p.comment.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</div>' : '') + '</div>'
               ).join('') +
             '</div>' +
           '</div>'
@@ -1458,7 +1517,7 @@ function openModal(code){
   body.querySelectorAll('.thumb').forEach(t=>{
     t.addEventListener('click', ()=>{
       document.getElementById('lightboxImg').src = t.dataset.src;
-      document.getElementById('lightboxCaption').textContent = t.dataset.caption;
+      document.getElementById('lightboxCaption').textContent = t.dataset.caption + (t.dataset.comment ? '\\n💬 ' + t.dataset.comment : '');
       document.getElementById('lightbox').classList.add('open');
     });
   });
@@ -1514,6 +1573,8 @@ async function main() {
   } catch (e) {}
 
   try {
+    await detectImageFormat();
+    console.log(`ℹ صيغة حفظ الصور: ${IMG_FORMAT.toUpperCase()}`);
     console.log('↻ جارٍ تسجيل الدخول تلقائيًا...');
     await loginAndGetToken();
     // حذف كل ما هو أقدم من بداية النافذة (النافذة تتحرك مع الشهور)
@@ -1523,7 +1584,7 @@ async function main() {
     // حتى لا يفشل نشر GitHub Pages
     removeOrphanPhotos();
     docsBytes = dirSizeBytes(DOCS_DIR);
-    while (docsBytes > MAX_DOCS_BYTES * 0.97 && evictOldest()) {}
+    while (docsBytes > MAX_DOCS_BYTES * 0.97) { const ov = oldestStored(false, true) || oldestStored(); if (!ov) break; evictWorkOrder(ov.code, ov.wo, ov.key); }
     console.log(`↻ حجم docs الحالي: ${(docsBytes/1048576).toFixed(0)} MB — السحب من شهر ${START_MONTH}`);
     console.log('↻ جارٍ سحب أي أمر شغل جديد...');
     await runSync('current');
