@@ -57,6 +57,17 @@ function hasEnoughDiskSpace() {
   }
 }
 
+// أول شهر يُسحب منه (بصيغة YYYY-MM). يمكن تغييره من متغير بيئة START_MONTH دون تعديل الكود.
+// لو ظهرت مشكلة مساحة: اجعله شهرين أو شهرًا واحدًا فقط (مثلًا 2026-12)
+const START_MONTH = process.env.START_MONTH || '2026-11';
+// حد أقصى لحجم مجلد docs (GitHub Pages لا ينشر موقعًا أكبر من 1 جيجا تقريبًا، ويفشل deploy عندها)
+const MAX_DOCS_BYTES = 850 * 1024 * 1024;
+let docsBytes = 0;
+function dirSizeBytes(dir) {
+  try { return parseInt(execSync(`du -sb "${dir}"`, { encoding: 'utf8' }).split(/\s+/)[0], 10) || 0; }
+  catch (e) { return 0; }
+}
+
 const DATA_DIR = path.join(__dirname, 'data');
 const DOCS_DIR = path.join(__dirname, 'docs');
 // أصبحت الصور تُحفظ الآن مباشرة داخل docs/photos بدلًا من حفظها في مجلد منفصل
@@ -304,6 +315,7 @@ async function downloadFile(url, savePath, attempt = 1) {
       .toBuffer();
     fs.mkdirSync(path.dirname(savePath), { recursive: true });
     fs.writeFileSync(savePath, compressed);
+    docsBytes += compressed.length;
   } catch (err) {
     // إذا كانت المشكلة عطل شبكة مؤقتًا أو خللًا عابرًا في الضغط، تُعاد المحاولة حتى 3 مرات
     if (attempt < 3) {
@@ -313,6 +325,8 @@ async function downloadFile(url, savePath, attempt = 1) {
     throw err;
   }
 }
+
+const diagLogged = {};
 
 function currentMonth() {
   const d = new Date();
@@ -325,29 +339,6 @@ async function processWorkOrder(item) {
 
   const report = await apiGet(`${REAL_REPORT_BASE}/${woNumber}/inspection-report`);
   const wo = report.work_order;
-
-  // البيانات الأساسية للمدرسة — تُحدَّث دائمًا إذا كان الحقل فارغًا في السجل القديم
-  if (!schools[code]) {
-    schools[code] = {
-      name: wo.school_name || item.primary_school_name,
-      site: wo.site || item.site || '',
-      neighbourhood: wo.neighbourhood || '',
-      ministry_id: item.primary_ministry_id || wo.primary_ministry_id || wo.ministry_id || '',
-      geo: {
-        latitude: wo.school_geo_latitude || null,
-        longitude: wo.school_geo_longitude || null
-      },
-      workOrders: {}
-    };
-  } else {
-    const s = schools[code];
-    if (!s.ministry_id) s.ministry_id = item.primary_ministry_id || wo.primary_ministry_id || wo.ministry_id || '';
-    if (!s.site) s.site = wo.site || item.site || '';
-    if (!s.neighbourhood) s.neighbourhood = wo.neighbourhood || '';
-    if (!s.geo || (!s.geo.latitude && wo.school_geo_latitude)) {
-      s.geo = { latitude: wo.school_geo_latitude || null, longitude: wo.school_geo_longitude || null };
-    }
-  }
 
   // تفاصيل كل قسم/مجال بالكامل، وليست الملاحظة النصية فقط
   const sectionsMap = {};
@@ -373,7 +364,16 @@ async function processWorkOrder(item) {
   // (signed_url) وليس من واجهة TFMP نفسها، فلا حاجة لنفس درجة التأنّي المطلوبة مع طلبات الـ API
   const localPhotosByArea = {};
   const downloadTasks = [];
-  for (const [areaCode, photos] of Object.entries(report.photos_by_area || {})) {
+  // بعض أنواع الفحص الجديدة (مثل FMA_IN) قد يختلف شكل تقريرها؛ نبحث عن الصور في الأماكن المحتملة
+  let photosSource = report.photos_by_area || {};
+  if (Object.keys(photosSource).length === 0 && Array.isArray(report.photos) && report.photos.length) {
+    photosSource = { general: report.photos };
+  }
+  if (Object.keys(photosSource).length === 0 && !diagLogged[item.work_order_template]) {
+    diagLogged[item.work_order_template] = true;
+    console.log(`ℹ تشخيص: لا صور في تقرير ${woNumber} (${item.work_order_template}). مفاتيح التقرير:`, Object.keys(report).join(', '));
+  }
+  for (const [areaCode, photos] of Object.entries(photosSource)) {
     localPhotosByArea[areaCode] = [];
     for (const p of photos) {
       // أصبحت جميع الصور تُحفظ بصيغة JPEG بعد الضغط، لذا يوحَّد الامتداد إلى ‎.jpg‎
@@ -403,7 +403,38 @@ async function processWorkOrder(item) {
     }));
   }
 
+  const totalPhotos = Object.values(localPhotosByArea).reduce((n, l) => n + l.length, 0);
+  // لا نعرض إلا الفحوصات التي فيها صور فعلًا
+  if (totalPhotos === 0) {
+    processed[woNumber] = 'no-photos';
+    return;
+  }
+
+  // البيانات الأساسية للمدرسة — تُحدَّث دائمًا إذا كان الحقل فارغًا في السجل القديم
+  if (!schools[code]) {
+    schools[code] = {
+      name: wo.school_name || item.primary_school_name,
+      site: wo.site || item.site || '',
+      neighbourhood: wo.neighbourhood || '',
+      ministry_id: item.primary_ministry_id || wo.primary_ministry_id || wo.ministry_id || '',
+      geo: {
+        latitude: wo.school_geo_latitude || null,
+        longitude: wo.school_geo_longitude || null
+      },
+      workOrders: {}
+    };
+  } else {
+    const s = schools[code];
+    if (!s.ministry_id) s.ministry_id = item.primary_ministry_id || wo.primary_ministry_id || wo.ministry_id || '';
+    if (!s.site) s.site = wo.site || item.site || '';
+    if (!s.neighbourhood) s.neighbourhood = wo.neighbourhood || '';
+    if (!s.geo || (!s.geo.latitude && wo.school_geo_latitude)) {
+      s.geo = { latitude: wo.school_geo_latitude || null, longitude: wo.school_geo_longitude || null };
+    }
+  }
+
   schools[code].workOrders[woNumber] = {
+    template: item.work_order_template || null,
     status: wo.status,
     assignment_month: item.assignment_month,
     inspection_cycle: wo.inspection_cycle || null,
@@ -428,7 +459,7 @@ async function processWorkOrder(item) {
 }
 
 async function runSync(scope) {
-  const targetMonth = scope === 'current' ? currentMonth() : null;
+  const targetMonth = null; // لم يعد هناك شهر واحد فقط؛ نسحب من START_MONTH حتى اليوم
   let page = 1;
   const limit = 100;
   let lastPushTime = 0;
@@ -443,20 +474,23 @@ async function runSync(scope) {
     const toProcess = [];
 
     for (const item of items) {
-      if (targetMonth && item.assignment_month && item.assignment_month < targetMonth) {
+      if (item.assignment_month && item.assignment_month < START_MONTH) {
         stop = true;
         break;
       }
-      if (targetMonth && item.assignment_month !== targetMonth) continue;
       if (item.status !== 'COMPLETED') continue;
-      // النوع "IN" (تفتيش دوري) فقط — وليس CA (إصلاح) ولا SA ولا أي نوع آخر
-      if (item.work_order_template !== 'IN') continue;
+      // أي نوع فحص مقبول (IN و FMA_IN وغيرهما) — العرض يقتصر لاحقًا على ما فيه صور فقط
       if (processed[item.work_order_number]) continue;
       toProcess.push(item);
     }
 
     for (let i = 0; i < toProcess.length; i += CONCURRENCY) {
       // نتأكد من وجود مساحة كافية على القرص قبل كل دفعة صور جديدة
+      if (docsBytes > MAX_DOCS_BYTES) {
+        console.error('⚠ بلغ حجم docs الحد الآمن لـ GitHub Pages - يتوقف السحب ويُرفع ما تم حتى الآن');
+        stop = true;
+        break;
+      }
       if (!hasEnoughDiskSpace()) {
         console.error('⚠ مساحة القرص أوشكت على النفاد - يتوقف السحب عن أي بيانات جديدة، ويُحفظ ويُرفع ما تم سحبه حتى الآن');
         stop = true;
@@ -1104,6 +1138,8 @@ async function main() {
   try {
     console.log('↻ جارٍ تسجيل الدخول تلقائيًا...');
     await loginAndGetToken();
+    docsBytes = dirSizeBytes(DOCS_DIR);
+    console.log(`↻ حجم docs الحالي: ${(docsBytes/1048576).toFixed(0)} MB — السحب من شهر ${START_MONTH}`);
     console.log('↻ جارٍ سحب أي أمر شغل جديد...');
     await runSync('current');
   } catch (err) {
