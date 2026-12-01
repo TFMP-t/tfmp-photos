@@ -186,7 +186,8 @@ function pushProgress() {
 
     // تسجيل الحذف (الصور المحذوفة لإفساح المساحة)
     for (let i = 0; i < evictedRelPaths.length; i += 300) {
-      execFileSync('git', ['add', '-A', '--', ...evictedRelPaths.slice(i, i + 300)], { cwd: __dirname });
+      // rm --cached مع --ignore-unmatch: يسجّل حذف الملفات المتتبَّعة ويتجاهل غير المتتبَّعة بلا خطأ
+      execFileSync('git', ['rm', '-r', '-q', '--cached', '--ignore-unmatch', '--', ...evictedRelPaths.slice(i, i + 300)], { cwd: __dirname });
     }
 
     // إذا لم يوجد أي تغيير فعلي (مثلًا لا صور جديدة بعد)، لا يُنشأ commit فارغ —
@@ -376,6 +377,7 @@ async function downloadFile(url, savePath, attempt = 1) {
 }
 
 const diagLogged = {};
+const failedPhotoUrls = new Set();
 let diagCount = 0;
 // إحصاءات للملخص النهائي (كم أمر شغل فيه صور وكم بلا صور، حسب نوع الفحص)
 const photoStats = { withPhotos: {}, noPhotos: {}, deepScan: {} };
@@ -418,11 +420,16 @@ function batch0CompletionDate(item) { return (item && item.completion_date) || '
 const EXTRA_SUFFIXES = ['captures', 'photos', 'images', 'attachments', 'media'];
 const extraState = {}; // لكل نوع: { suffix, tries }
 async function softGet(url) {
-  try { return await apiGet(url); } catch (e) { return { __error: String(e.message || e) }; }
+  // طلب استكشافي: لا يُعيد تسجيل الدخول ولا يُعيد المحاولة (المسار قد لا يكون موجودًا أصلًا)
+  try {
+    const res = await fetch(url, { headers: { 'Accept': 'application/json', 'Authorization': AUTH_HEADER, 'Cookie': `tfmp_session=${AUTH_HEADER.replace('Bearer ', '')}` } });
+    if (!res.ok) return { __error: `HTTP ${res.status}` };
+    return await res.json();
+  } catch (e) { return { __error: String(e.message || e) }; }
 }
 async function findExtraPhotos(woNumber, tpl) {
   const st = extraState[tpl] = extraState[tpl] || { suffix: null, tries: 0 };
-  const suffixes = st.suffix ? [st.suffix] : (st.tries < 6 ? EXTRA_SUFFIXES : []);
+  const suffixes = st.suffix ? [st.suffix] : (st.tries < 24 ? EXTRA_SUFFIXES : []);
   if (!st.suffix && suffixes.length) st.tries++;
   for (const suf of suffixes) {
     const data = await softGet(`${REAL_REPORT_BASE}/${woNumber}/${suf}`);
@@ -444,10 +451,12 @@ function currentMonth() {
 
 async function processWorkOrder(item) {
   const woNumber = item.work_order_number;
+  { const pv = processed[woNumber]; if (pv && !/^fail[12]$/.test(String(pv))) return; } // حماية إضافية من المعالجة المزدوجة
   const code = item.location_code || item.primary_school_name;
 
   const report = await apiGet(`${REAL_REPORT_BASE}/${woNumber}/inspection-report`);
-  const wo = report.work_order;
+  // بعض أنواع الفحص قد لا يحتوي تقريرها على work_order؛ نعتمد حينها على بيانات القائمة
+  const wo = report.work_order || {};
 
   // تفاصيل كل قسم/مجال بالكامل، وليست الملاحظة النصية فقط
   const sectionsMap = {};
@@ -530,11 +539,24 @@ async function processWorkOrder(item) {
   for (let i = 0; i < downloadTasks.length; i += PHOTO_CONCURRENCY) {
     const batch = downloadTasks.slice(i, i + PHOTO_CONCURRENCY);
     await Promise.all(batch.map(async (task) => {
-      await downloadFile(task.url, task.savePath);
-      // يُسجَّل المسار النسبي للصورة (من داخل docs/) لإضافتها بالاسم فقط
-      // في الرفع التدريجي التالي، بدلًا من فحص مجلد الصور بالكامل
-      newPhotoRelPaths.push(path.join('photos', task.relPath));
+      try {
+        await downloadFile(task.url, task.savePath);
+        // يُسجَّل المسار النسبي للصورة (من داخل docs/) لإضافتها بالاسم فقط
+        // في الرفع التدريجي التالي، بدلًا من فحص مجلد الصور بالكامل
+        newPhotoRelPaths.push(path.join('photos', task.relPath));
+      } catch (e) {
+        // فشل صورة واحدة (رابط منتهٍ مثلًا) لا يُفشل أمر الشغل كله — نتخطاها فقط
+        failedPhotoUrls.add('photos/' + task.relPath);
+        console.error(`⚠ تعذّر تنزيل صورة من ${woNumber}: ${e.message}`);
+      }
     }));
+  }
+  if (failedPhotoUrls.size) {
+    for (const area of Object.keys(localPhotosByArea)) {
+      localPhotosByArea[area] = localPhotosByArea[area].filter(p => !failedPhotoUrls.has(p.url));
+      if (!localPhotosByArea[area].length) delete localPhotosByArea[area];
+    }
+    failedPhotoUrls.clear();
   }
 
   const totalPhotos = Object.values(localPhotosByArea).reduce((n, l) => n + l.length, 0);
@@ -550,9 +572,9 @@ async function processWorkOrder(item) {
   // البيانات الأساسية للمدرسة — تُحدَّث دائمًا إذا كان الحقل فارغًا في السجل القديم
   if (!schools[code]) {
     schools[code] = {
-      name: wo.school_name || item.primary_school_name,
+      name: wo.school_name || item.primary_school_name || item.location_name,
       site: wo.site || item.site || '',
-      neighbourhood: wo.neighbourhood || '',
+      neighbourhood: wo.neighbourhood || item.neighbourhood || '',
       ministry_id: item.primary_ministry_id || wo.primary_ministry_id || wo.ministry_id || '',
       geo: {
         latitude: wo.school_geo_latitude || null,
@@ -564,7 +586,7 @@ async function processWorkOrder(item) {
     const s = schools[code];
     if (!s.ministry_id) s.ministry_id = item.primary_ministry_id || wo.primary_ministry_id || wo.ministry_id || '';
     if (!s.site) s.site = wo.site || item.site || '';
-    if (!s.neighbourhood) s.neighbourhood = wo.neighbourhood || '';
+    if (!s.neighbourhood) s.neighbourhood = wo.neighbourhood || item.neighbourhood || '';
     if (!s.geo || (!s.geo.latitude && wo.school_geo_latitude)) {
       s.geo = { latitude: wo.school_geo_latitude || null, longitude: wo.school_geo_longitude || null };
     }
@@ -574,15 +596,15 @@ async function processWorkOrder(item) {
     template: item.work_order_template || null,
     template_name_ar: item.template_name_ar || null,
     template_name_en: item.template_name_en || null,
-    status: wo.status,
+    status: wo.status || item.status,
     assignment_month: item.assignment_month,
     inspection_cycle: wo.inspection_cycle || null,
-    start_date: wo.start_date || null,
-    completion_date: wo.completion_date,
-    total_work_time_min: wo.total_work_time_min || null,
-    inspector_username: wo.assigned_user_name || '',
-    inspector_fullname: wo.assigned_fullname || '',
-    risk_score: wo.risk_score || null,
+    start_date: wo.start_date || item.start_date || null,
+    completion_date: wo.completion_date || item.completion_date || null,
+    total_work_time_min: wo.total_work_time_min || item.total_work_time_min || null,
+    inspector_username: wo.assigned_user_name || item.assigned_user_name || '',
+    inspector_fullname: wo.assigned_fullname || item.assigned_fullname || '',
+    risk_score: wo.risk_score || item.risk_score || null,
     overall_rating: (report.overall_rating && report.overall_rating.overall_rating) || null,
     overall_rating_remarks: (report.overall_rating && report.overall_rating.remarks) || null,
     performance_ratings: (report.overall_rating && report.overall_rating.performance_ratings) || null,
@@ -616,13 +638,27 @@ async function runSync(scope) {
       const done = (item.completion_date || '').slice(0, 10);
       if (done && done < START_DATE) continue;
       // أي نوع فحص مقبول (IN و FMA_IN وغيرهما) — والعرض يقتصر على ما فيه صور فقط
-      if (processed[item.work_order_number]) continue;
+      { const pv = processed[item.work_order_number]; if (pv && !/^fail[12]$/.test(String(pv))) continue; }
       eligible.push(item);
     }
     if (items.length < limit) break;
     page++;
     await sleep(DELAY_MS);
   }
+  // إزالة التكرار: ترتيب القائمة حسب assignment_month فقط (والكثير من الأوامر في نفس الشهر) قد يجعل
+  // ترقيم الصفحات في الخادم غير مستقر، فيظهر الأمر نفسه في أكثر من صفحة (وقد يغيب غيره).
+  // بدون إزالة التكرار كان الأمر الواحد يُعالَج عدة مرات في الوقت نفسه ويتضخّم حساب المساحة.
+  // الأوامر التي غابت بسبب عدم الاستقرار يلتقطها التشغيل التالي تلقائيًا (لأنها لم تُسجَّل كمعالَجة).
+  {
+    const seenWO = new Set(); const unique = [];
+    for (const it of eligible) {
+      if (seenWO.has(it.work_order_number)) continue;
+      seenWO.add(it.work_order_number); unique.push(it);
+    }
+    console.log(`ℹ أُزيل ${eligible.length - unique.length} تكرار من القائمة (${eligible.length} → ${unique.length})`);
+    eligible.length = 0; unique.forEach(it => eligible.push(it));
+  }
+
   // ترتيب الأولويات: الأنواع الأكثر صورًا أولًا. عدد الصور الفعلي لا يظهر إلا بعد فتح التقرير،
   // لذا نستخدم مؤشرًا من القائمة نفسها (captures_count + wo_photo_count) ونحسب متوسطه لكل نوع.
   // داخل النوع الواحد: الأحدث إنجازًا أولًا (نبدأ من اليوم ونرجع لورا).
@@ -678,6 +714,10 @@ async function runSync(scope) {
         });
       } catch (err) {
         console.error(`❌ فشل ${item.work_order_number}:`, err.message);
+        // نعدّ المحاولات الفاشلة: بعد 3 محاولات (في 3 تشغيلات) نتوقف عن إعادة المحاولة حتى لا يتكرر نفس الفشل للأبد
+        const pv = String(processed[item.work_order_number] || '');
+        const n = /^fail(\d)$/.test(pv) ? parseInt(pv.slice(4), 10) : 0;
+        processed[item.work_order_number] = 'fail' + Math.min(n + 1, 3);
       }
     }));
     saveJson(PROCESSED_FILE, processed);
@@ -716,6 +756,9 @@ function evictOldest() {
       fs.rmSync(full, { force: true });
       docsBytes -= sz;
       evictedRelPaths.push(path.join('docs', p.url));
+      // لو كانت الصورة لم تُرفع بعد (مضافة في هذا التشغيل) نشطبها من قائمة الإضافة حتى لا يفشل git add
+      const ix = newPhotoRelPaths.indexOf(p.url);
+      if (ix !== -1) newPhotoRelPaths.splice(ix, 1);
     } catch (e) {}
   }));
   delete school.workOrders[o.wo];
@@ -1055,7 +1098,8 @@ function ratingLabel(rating){
 const TEMPLATE_FALLBACK = {
   IN: 'فحص دوري (Inspection)', FMA_IN: 'فحص المشرف الميداني (FMA Inspection)',
   PRE_RAIN: 'فحص ما قبل موسم الأمطار (Pre_Rain)', CA: 'تقييم الحالة (Condition Assessment)',
-  SA: 'SA'
+  SA: 'SA', FMMA_FS: 'قائمة فحص المشرف الميداني FMMA (FMMA Field Supervisor Checklist)',
+  IR: 'مراجعة الفحص (Inspection Review)'
 };
 const TEMPLATE_COLORS = ['#0d849c','#0d2f40','#2f8f4e','#b08a4e','#8b4fe0','#c23670','#c07a14','#3a4f5c'];
 const typeNames = {}; // رمز النوع -> الاسم المعروض (يُملأ من البيانات)
