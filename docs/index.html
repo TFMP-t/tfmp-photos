@@ -152,7 +152,12 @@ main{max-width:1320px;margin:22px auto 60px;padding:0 24px}
 .area-finding{font-size:.79rem;color:var(--fg);margin-bottom:8px;background:var(--warn-soft);border:1px solid #f2dfae;padding:8px 11px;border-radius:8px;line-height:1.55}
 .area-remarks{font-size:.78rem;color:var(--muted);margin-bottom:9px;white-space:pre-line;line-height:1.6}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
-.thumb{width:78px;height:78px;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--surface-2);box-shadow:var(--shadow-sm);transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease)}
+.thumb-wrap{width:96px}
+.thumb-wrap .thumb{width:96px;height:96px}
+.thumb-note{font-size:.66rem;line-height:1.35;color:var(--muted);margin-top:3px;text-align:center;word-break:break-word}
+.thumb-badge{position:absolute;top:2px;left:2px;font-size:.7rem;background:rgba(0,0,0,.45);border-radius:6px;padding:0 3px}
+.lightbox-caption{white-space:pre-line}
+.thumb{position:relative;width:78px;height:78px;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--surface-2);box-shadow:var(--shadow-sm);transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease)}
 .thumb:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px);border-color:var(--teal)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s var(--ease)}
 .thumb:hover img{transform:scale(1.12)}
@@ -557,9 +562,11 @@ function openModal(code){
             (info.overall_remarks ? '<div class="area-remarks">' + info.overall_remarks + '</div>' : '') +
             '<div class="thumbs">' +
               photos.map(p =>
-                '<div class="thumb" data-src="' + p.url + '" data-caption="' +
-                (areaLabel + (findingText ? ' — ' + findingText : '') + (p.captured_at ? ' — ' + fmtDate(p.captured_at) : '')).replace(/"/g,'&quot;') +
-                '"><img loading="lazy" src="' + p.url + '"></div>'
+                '<div class="thumb-wrap"><div class="thumb" data-src="' + p.url + '" data-caption="' +
+                (areaLabel + (findingText ? ' — ' + findingText : '') + (p.captured_at ? ' — ' + fmtDate(p.captured_at) : '')).replace(/"/g,'&quot;') + '" data-comment="' +
+                (p.comment || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;') +
+                '"><img loading="lazy" src="' + p.url + '">' + (p.comment ? '<span class="thumb-badge">💬</span>' : '') + '</div>' +
+                (p.comment ? '<div class="thumb-note">' + p.comment.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</div>' : '') + '</div>'
               ).join('') +
             '</div>' +
           '</div>'
@@ -581,7 +588,7 @@ function openModal(code){
   body.querySelectorAll('.thumb').forEach(t=>{
     t.addEventListener('click', ()=>{
       document.getElementById('lightboxImg').src = t.dataset.src;
-      document.getElementById('lightboxCaption').textContent = t.dataset.caption;
+      document.getElementById('lightboxCaption').textContent = t.dataset.caption + (t.dataset.comment ? '\n💬 ' + t.dataset.comment : '');
       document.getElementById('lightbox').classList.add('open');
     });
   });
