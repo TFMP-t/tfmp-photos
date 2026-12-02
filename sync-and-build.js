@@ -36,6 +36,12 @@ const TFMP_PASSWORD = process.env.TFMP_PASSWORD || '';
 let AUTH_HEADER = '';
 
 const DELAY_MS = 250;
+// مهلات لمنع التعليق للأبد: أي طلب شبكة يُلغى بعد دقيقة، وأي أمر git بعد 5 دقائق
+const GIT_TIMEOUT_MS = 5 * 60 * 1000;
+const fetchT = (u, o) => fetch(u, Object.assign({ timeout: 60000 }, o || {}));
+// حارس: لو مرّت 12 دقيقة بلا أي تقدم (أمر شغل واحد يكتمل) يُنهى السحب بأمان ويُحفظ ما تم، بدل التعليق لساعات
+let lastProgressAt = Date.now();
+const WATCHDOG_IDLE_MS = 12 * 60 * 1000;
 const CONCURRENCY = 6;
 // عدد الصور التي تُنزَّل بالتوازي داخل أمر الشغل الواحد. رقم معتدل يوازن بين
 // السرعة وعدم إغراق الخادم الذي يستضيف الصور بعدد ضخم من الطلبات في اللحظة نفسها
@@ -180,7 +186,7 @@ function pushProgress() {
       'docs/progress.json', 'docs/progress.html', 'docs/.nojekyll',
       'data/processed.json', 'data/schools.json'
     ];
-    execFileSync('git', ['add', '--', ...fixedFiles], { cwd: __dirname });
+    execFileSync('git', ['add', '--', ...fixedFiles], { cwd: __dirname, timeout: GIT_TIMEOUT_MS });
 
     // الصور الجديدة فقط تُضاف بالاسم (وليس مجلد docs/photos بالكامل) —
     // وهذا ما يمنع تكرار فحص آلاف الصور القديمة كل دقيقة. تُقسَّم إلى
@@ -189,13 +195,13 @@ function pushProgress() {
     const CHUNK = 300;
     for (let i = 0; i < photosToAdd.length; i += CHUNK) {
       const chunk = photosToAdd.slice(i, i + CHUNK);
-      execFileSync('git', ['add', '--', ...chunk], { cwd: __dirname });
+      execFileSync('git', ['add', '--', ...chunk], { cwd: __dirname, timeout: GIT_TIMEOUT_MS });
     }
 
     // تسجيل الحذف (الصور المحذوفة لإفساح المساحة)
     for (let i = 0; i < evictedRelPaths.length; i += 300) {
       // rm --cached مع --ignore-unmatch: يسجّل حذف الملفات المتتبَّعة ويتجاهل غير المتتبَّعة بلا خطأ
-      execFileSync('git', ['rm', '-r', '-q', '--cached', '--ignore-unmatch', '--', ...evictedRelPaths.slice(i, i + 300)], { cwd: __dirname });
+      execFileSync('git', ['rm', '-r', '-q', '--cached', '--ignore-unmatch', '--', ...evictedRelPaths.slice(i, i + 300)], { cwd: __dirname, timeout: GIT_TIMEOUT_MS });
     }
 
     // إذا لم يوجد أي تغيير فعلي (مثلًا لا صور جديدة بعد)، لا يُنشأ commit فارغ —
@@ -205,13 +211,13 @@ function pushProgress() {
     // بلا رفع إلى الأبد (لأن git diff --staged يكون فارغًا وهو بالفعل مُثبَّت في commit سابق)
     let hasChanges = true;
     try {
-      execSync('git diff --staged --quiet', { cwd: __dirname });
+      execSync('git diff --staged --quiet', { cwd: __dirname, timeout: GIT_TIMEOUT_MS });
       hasChanges = false;
     } catch (e) {
       hasChanges = true;
     }
     if (hasChanges) {
-      execSync('git commit -m "تحديث تلقائي: صور وبيانات جديدة" -q', { cwd: __dirname, stdio: 'ignore' });
+      execSync('git commit -m "تحديث تلقائي: صور وبيانات جديدة" -q', { cwd: __dirname, stdio: 'ignore', timeout: GIT_TIMEOUT_MS });
     }
 
     // محاولة الرفع حتى 3 مرات في حال حدوث عطل شبكة أو تعارض مؤقت. لا ضرر من
@@ -219,7 +225,7 @@ function pushProgress() {
     let pushed = false;
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        execSync('git push -q', { cwd: __dirname, stdio: 'ignore' });
+        execSync('git push -q', { cwd: __dirname, stdio: 'ignore', timeout: GIT_TIMEOUT_MS });
         pushed = true;
         break;
       } catch (pushErr) {
@@ -230,7 +236,7 @@ function pushProgress() {
           break;
         }
         try {
-          execSync('git pull --rebase -q', { cwd: __dirname, stdio: 'ignore' });
+          execSync('git pull --rebase -q', { cwd: __dirname, stdio: 'ignore', timeout: GIT_TIMEOUT_MS });
         } catch (pullErr) {
           // فشل الـ pull/rebase لا يجب أن يوقف عملية السحب أيضًا؛ يُعاد المحاولة في الدورة القادمة
           console.error('⚠ فشل git pull --rebase أثناء محاولة الرفع:', pullErr.message);
@@ -254,7 +260,7 @@ function loadJson(file, fallback) {
   return fallback;
 }
 function saveJson(file, data) {
-  fs.writeFileSync(file, JSON.stringify(data, null, 2));
+  fs.writeFileSync(file, JSON.stringify(data)); // مضغوط (بلا مسافات) لأن الملف كبير ويُكتب كثيرًا
 }
 
 // تصفير كامل (يُفعَّل يدويًا فقط من زر Run workflow): يمسح كل الصور والبيانات القديمة ويبدأ من الصفر
@@ -298,7 +304,7 @@ async function loginAndGetToken() {
   if (!TFMP_USERNAME || !TFMP_PASSWORD) {
     throw new Error('يجب ضبط TFMP_USERNAME و TFMP_PASSWORD في GitHub Secrets');
   }
-  const res = await fetch(LOGIN_URL, {
+  const res = await fetchT(LOGIN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({ user_name: TFMP_USERNAME, password: TFMP_PASSWORD })
@@ -313,7 +319,7 @@ async function loginAndGetToken() {
 async function apiGet(url, attempt = 1, loginRetries = 0) {
   let res;
   try {
-    res = await fetch(url, {
+    res = await fetchT(url, {
       headers: {
         'Accept': 'application/json',
         'Authorization': AUTH_HEADER,
@@ -371,7 +377,7 @@ const IMG_EXT = () => (IMG_FORMAT === 'jpeg' ? 'jpg' : IMG_FORMAT);
 
 async function downloadFile(url, savePath, attempt = 1) {
   try {
-    const res = await fetch(url);
+    const res = await fetchT(url);
     if (!res.ok) throw new Error(`فشل تنزيل الصورة: ${res.status}`);
     const buffer = await res.buffer();
     // تُضغط الصورة وتُصغَّر أبعادها قبل الحفظ — وهذا يقلّل الحجم بنسبة كبيرة جدًا
@@ -420,6 +426,25 @@ function extractComment(node) {
   return '';
 }
 const photoFieldsLogged = {};
+// سقف الصور لكل أمر شغل: يُحسب تلقائيًا من عدد المدارس والمساحة المتاحة حتى تحصل كل مدرسة على صور
+// (بدل أن تستهلك مدارس قليلة كل المساحة بـ65 صورة لكل فحص). 65 = بلا تقليل فعليًا.
+let PER_WO_PHOTO_CAP = 65;
+const AVG_PHOTO_BYTES = 30000; // المتوسط الفعلي المقاس في التشغيل السابق ≈ 29 KB للصورة (AVIF 900/40)
+// يختار صورًا موزعة بالتساوي على الفحص كله، مع إعطاء أولوية للصور التي عليها تعليق
+function samplePhotos(photosSource, cap) {
+  const flat = [];
+  for (const [area, list] of Object.entries(photosSource)) list.forEach((ph, i) => flat.push({ area, ph, i: flat.length }));
+  if (flat.length <= cap) return photosSource;
+  const hasC = f => !!(f.ph.comment || extractComment(f.ph));
+  const chosen = new Set();
+  flat.filter(hasC).slice(0, Math.ceil(cap / 2)).forEach(f => chosen.add(f.i));
+  const rest = flat.filter(f => !chosen.has(f.i));
+  const need = cap - chosen.size;
+  for (let k = 0; k < need && rest.length; k++) chosen.add(rest[Math.floor((k + 0.5) * rest.length / need)].i);
+  const out = {};
+  flat.filter(f => chosen.has(f.i)).forEach(f => { (out[f.area] = out[f.area] || []).push(f.ph); });
+  return out;
+}
 
 // يبحث في أي هيكل JSON عن كائنات فيها signed_url (رابط صورة) ويرجعها بصيغة موحدة
 function deepFindPhotos(node, ctx = {}, out = [], seen = new Set(), depth = 0) {
@@ -462,7 +487,7 @@ const extraState = {}; // لكل نوع: { suffix, tries }
 async function softGet(url) {
   // طلب استكشافي: لا يُعيد تسجيل الدخول ولا يُعيد المحاولة (المسار قد لا يكون موجودًا أصلًا)
   try {
-    const res = await fetch(url, { headers: { 'Accept': 'application/json', 'Authorization': AUTH_HEADER, 'Cookie': `tfmp_session=${AUTH_HEADER.replace('Bearer ', '')}` } });
+    const res = await fetchT(url, { headers: { 'Accept': 'application/json', 'Authorization': AUTH_HEADER, 'Cookie': `tfmp_session=${AUTH_HEADER.replace('Bearer ', '')}` } });
     if (!res.ok) return { __error: `HTTP ${res.status}` };
     return await res.json();
   } catch (e) { return { __error: String(e.message || e) }; }
@@ -554,6 +579,7 @@ async function processWorkOrder(item, opts = {}) {
     console.log(describeShape(report, 0));
     try { fs.writeFileSync(path.join(DATA_DIR, `sample-report-${woNumber}.json`), JSON.stringify(report, null, 2).slice(0, 200000)); } catch (e) {}
   }
+  photosSource = samplePhotos(photosSource, opts.maxPhotos || PER_WO_PHOTO_CAP);
   for (const [areaCode, photos] of Object.entries(photosSource)) {
     localPhotosByArea[areaCode] = [];
     for (const p of photos) {
@@ -738,7 +764,13 @@ async function runSync(scope) {
     });
     const origIdx = new Map(eligible.map((it, i) => [it, i]));
     eligible.sort((x, y) => (x.__rank - y.__rank) || (origIdx.get(x) - origIdx.get(y)));
-    console.log(`ℹ عدد المدارس في القائمة: ${Object.keys(seenPerSchool).length} — الفحص الأول لكل مدرسة يُسحب أولًا`);
+    const nSchools = Math.max(1, Object.keys(seenPerSchool).length);
+    // المدارس التي لا صور لها بعد هي التي تتقاسم المساحة المتبقية (بعد خصم ما استُهلك فعلًا)
+    const newSchools = Math.max(1, Object.keys(seenPerSchool).filter(c => !(schools[c] && Object.values(schools[c].workOrders || {}).some(d => !d.fill))).length);
+    const budget = Math.max(0, MAX_DOCS_BYTES * 0.88 - docsBytes);
+    PER_WO_PHOTO_CAP = Math.max(5, Math.min(65, Math.floor((budget / newSchools) / AVG_PHOTO_BYTES)));
+    console.log(`ℹ عدد المدارس في القائمة: ${nSchools} — الفحص الأول لكل مدرسة يُسحب أولًا، وسقف الصور لكل فحص: ${PER_WO_PHOTO_CAP} (يُحسب من المساحة المتبقية وعدد المدارس التي ما زالت بلا صور)`);
+    console.log(`ℹ مدارس بلا صور بعد: ${newSchools}`);
   }
   console.log(`ℹ عدد أوامر الشغل المنجَزة الجديدة المطلوب فحصها: ${eligible.length}`);
   console.log('ℹ ترتيب أولوية الأنواع (متوسط captures لكل أمر):',
@@ -774,7 +806,7 @@ async function runSync(scope) {
     }
     await Promise.all(batch.map(async (item) => {
       try {
-        await processWorkOrder(item);
+        await processWorkOrder(item, { maxPhotos: (item.__rank || 0) > 0 ? Math.max(PER_WO_PHOTO_CAP, 20) : PER_WO_PHOTO_CAP });
         console.log(`✔ ${item.work_order_number} [${item.work_order_template}]`);
         progressLog.push({
           name: item.primary_school_name || item.location_name || item.work_order_number,
@@ -789,11 +821,12 @@ async function runSync(scope) {
         processed[item.work_order_number] = 'fail' + Math.min(n + 1, 3);
       }
     }));
+    lastProgressAt = Date.now();
     saveJson(PROCESSED_FILE, processed);
     saveJson(SCHOOLS_FILE, schools);
     // رفع تدريجي كل 60 ثانية (وليس بعد كل دفعة) لتجنّب حدّ الطلبات في GitHub
     const now = Date.now();
-    if (now - lastPushTime > 60000) {
+    if (now - lastPushTime > 120000) {
       pushProgress();
       lastPushTime = now;
     }
@@ -883,7 +916,7 @@ async function fillMissingSchools(olderPool, scoreOf, allCodes, resumePage, limi
       for (const item of byCode[code].slice(0, 3)) {
         tried++;
         try {
-          await processWorkOrder(item, { fill: true });
+          await processWorkOrder(item, { fill: true, maxPhotos: PER_WO_PHOTO_CAP });
           if (schools[code]) { filled++; console.log(`✔ [سدّ نقص] ${item.work_order_number} [${item.work_order_template}] ${(item.completion_date || '').slice(0, 10)}`); return; }
         } catch (err) {
           console.error(`❌ فشل ${item.work_order_number}:`, err.message);
@@ -1601,7 +1634,7 @@ function buildDocs() {
   // ملحوظة: أصبحت الصور تُحفظ مباشرة داخل docs/photos منذ لحظة التنزيل (في downloadFile)
   // لذا لم نعد بحاجة لنسخها مرة أخرى هنا كما كان سابقًا — وهو ما كان يضاعف مساحة القرص المستخدمة دون داعٍ
   fs.mkdirSync(DOCS_DIR, { recursive: true });
-  fs.writeFileSync(path.join(DOCS_DIR, 'schools-data.json'), JSON.stringify(schools, null, 2));
+  fs.writeFileSync(path.join(DOCS_DIR, 'schools-data.json'), JSON.stringify(schools));
   fs.writeFileSync(path.join(DOCS_DIR, 'index.html'), buildStaticViewer());
   // تحتاج GitHub Pages إلى هذا الملف حتى تعرض المجلد الذي يحمل اسمًا مثل مجلد الصور دون مشكلات
   fs.writeFileSync(path.join(DOCS_DIR, '.nojekyll'), '');
@@ -1630,6 +1663,15 @@ async function main() {
     while (docsBytes > MAX_DOCS_BYTES * 0.97) { const ov = oldestStored(false, true) || oldestStored(); if (!ov) break; evictWorkOrder(ov.code, ov.wo, ov.key); }
     console.log(`↻ حجم docs الحالي: ${(docsBytes/1048576).toFixed(0)} MB — السحب من شهر ${START_MONTH}`);
     console.log('↻ جارٍ سحب أي أمر شغل جديد...');
+    lastProgressAt = Date.now();
+    const wd = setInterval(() => {
+      if (Date.now() - lastProgressAt > WATCHDOG_IDLE_MS) {
+        console.error('⚠ لا تقدم منذ 12 دقيقة (على الأرجح تعليق في الشبكة) — يُحفظ ما تم ويُنهى التشغيل؛ التشغيل القادم يكمل');
+        try { saveJson(PROCESSED_FILE, processed); saveJson(SCHOOLS_FILE, schools); buildDocs(); } catch (e) {}
+        process.exit(0);
+      }
+    }, 30000);
+    wd.unref();
     await runSync('current');
   } catch (err) {
     // إذا حدثت مشكلة كبيرة أوقفت السحب بالكامل، لا يتوقف البرنامج بشكل مفاجئ —
